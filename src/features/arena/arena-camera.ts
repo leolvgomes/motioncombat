@@ -1,9 +1,13 @@
 export const ARENA_CAMERA_TARGET = [0, 1.15, 0.6] as const
 export const ARENA_CAMERA_FOV = 38
 
+/** `chase` follows the player's robot from behind; `broadcast` is the fixed side view of earlier phases. */
+export type CameraView = 'chase' | 'broadcast'
+export const CAMERA_VIEWS: readonly CameraView[] = ['chase', 'broadcast']
+
 /** Fixed oblique direction; only the viewing distance changes with canvas aspect. */
 export function getArenaCameraPosition(aspect: number): readonly [number, number, number] {
-  const safeAspect = Number.isFinite(aspect) && aspect > 0 ? Math.max(aspect, Number.EPSILON) : 16 / 9
+  const safeAspect = safe(aspect)
   const direction = [-7.4, 3.7, 5.1] as const
   const length = Math.hypot(...direction)
   const back = direction.map((value) => value / length)
@@ -31,4 +35,39 @@ export function getArenaCameraPosition(aspect: number): readonly [number, number
     }
   }
   return [back[0] * distance, ARENA_CAMERA_TARGET[1] + back[1] * distance, ARENA_CAMERA_TARGET[2] + back[2] * distance]
+}
+
+function safe(aspect: number): number {
+  return Number.isFinite(aspect) && aspect > 0 ? Math.max(aspect, Number.EPSILON) : 16 / 9
+}
+
+export const CHASE_CAMERA_FOV = 46
+/** Behind the player, above its head and over its right shoulder, so the opponent stays in sight. */
+const CHASE = Object.freeze({ back: 2.8, height: 3.7, shoulder: 1.8, lookY: 1.3, lookAt: 0.7, aimRight: 0.35 })
+
+export interface ChaseFrame {
+  readonly position: readonly [number, number, number]
+  readonly target: readonly [number, number, number]
+}
+
+/**
+ * Third-person view for the given fighter roots (x, z on the floor). On a canvas narrower than 4:3 the
+ * camera backs away along the same line, so the opponent's reach stays inside the frame.
+ */
+export function getChaseCamera(player: readonly [number, number], opponent: readonly [number, number], aspect: number): ChaseFrame {
+  let forwardX = opponent[0] - player[0]
+  let forwardZ = opponent[1] - player[1]
+  const length = Math.hypot(forwardX, forwardZ)
+  if (!Number.isFinite(length) || length < 1e-6) { forwardX = 0; forwardZ = 1 } else { forwardX /= length; forwardZ /= length }
+  // Screen right when looking along the forward direction.
+  const rightX = -forwardZ
+  const rightZ = forwardX
+  const narrow = Math.max(0, 4 / 3 - safe(aspect))
+  const back = CHASE.back + narrow * 2.2
+  const height = CHASE.height + narrow * 0.9
+  const reach = Number.isFinite(length) ? length : 0
+  return {
+    position: [player[0] - forwardX * back + rightX * CHASE.shoulder, height, player[1] - forwardZ * back + rightZ * CHASE.shoulder],
+    target: [player[0] + forwardX * reach * CHASE.lookAt + rightX * CHASE.aimRight, CHASE.lookY, player[1] + forwardZ * reach * CHASE.lookAt + rightZ * CHASE.aimRight],
+  }
 }

@@ -33,13 +33,13 @@ export const SHOULDERS: readonly Option<ShoulderId>[] = [
 ]
 
 export const ARENAS: readonly ArenaOption[] = [
-  { id: 'foundry', label: 'Fundição', description: 'Plataforma industrial fechada, com luz fria.' },
-  { id: 'harbor', label: 'Porto noturno', description: 'Cais com contêineres, guindaste e luzes da cidade.' },
-  { id: 'canyon', label: 'Cânion', description: 'Ringue a céu aberto entre rochas, no fim da tarde.' },
+  { id: 'gym', label: 'Academia subterrânea', description: 'Porão de concreto, luminárias baixas e sacos de pancada.' },
+  { id: 'stadium', label: 'Arena principal', description: 'Plateia lotada, telões e holofotes sobre o ringue.' },
+  { id: 'warehouse', label: 'Galpão clandestino', description: 'Luta noturna entre contêineres, sob uma única luminária.' },
 ]
 
 export const DEFAULT_LOOK: RobotLook = Object.freeze({ armor: 'titanium', light: 'cyan', head: 'visor', shoulders: 'standard' })
-export const DEFAULT_ARENA: ArenaId = 'foundry'
+export const DEFAULT_ARENA: ArenaId = 'gym'
 export const DEFAULT_NAME = 'ATLAS-01'
 export const OPPONENT_NAME = 'VULCAN-07'
 
@@ -87,7 +87,12 @@ export function sanitizeLook(value: unknown): RobotLook {
   }
 }
 
-export function sanitizeArena(value: unknown): ArenaId { return known(ARENAS, value, DEFAULT_ARENA) }
+/** Scenery ids saved before phase 11 open in the scenery that replaced them. */
+const LEGACY_ARENAS: Readonly<Record<string, ArenaId>> = Object.freeze({ foundry: 'warehouse', harbor: 'stadium', canyon: 'gym' })
+
+export function sanitizeArena(value: unknown): ArenaId {
+  return typeof value === 'string' && Object.hasOwn(LEGACY_ARENAS, value) ? LEGACY_ARENAS[value]! : known(ARENAS, value, DEFAULT_ARENA)
+}
 
 /** Upper-case letters, digits, spaces and hyphens only, so the name fits every HUD and screen reader. */
 export function cleanName(value: unknown): string {

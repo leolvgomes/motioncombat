@@ -1,21 +1,27 @@
 /* Global defaults, focus treatment and shared error states. */
 
 :root {
-  font-family: 'Segoe UI',Arial,sans-serif;
-  color: #f0f2f3;
-  background: #0b0e10;
+  font-family: 'Chakra Petch','Segoe UI',Arial,sans-serif;
+  color: #f2f1ef;
+  background: #0a0b0c;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-weight: 400;
   color-scheme: dark;
-  --panel: #11161a;
-  --border: #273037;
-  --orange: #ff713d;
-  --cyan: #76ddd4;
-  --mono: 'Cascadia Code','SFMono-Regular',Consolas,monospace
-;
+  --panel: #111214;
+  --border: #2a2c2f;
+  --orange: #ff6a1a;
+  --orange-soft: #ff8d4d;
+  --cyan: #3fd3e0;
+  --warning: #ffc531;
+  --danger: #ff3b30;
+  --carbon: #0a0b0c;
+  --display: 'Teko','Arial Narrow',sans-serif;
+  --mono: 'Cascadia Code','SFMono-Regular',Consolas,monospace;
+  /* Cut corners of the tactical HUD panels. */
+  --chamfer: 12px;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -70,7 +76,7 @@ svg {
 }
 
 ::selection {
-  background: #ff713d40;
+  background: #ff6a1a40;
   color: #fff;
 }
 
@@ -115,7 +121,7 @@ svg {
 }
 
 .fatal-error p {
-  color: #8b9ca6;
+  color: #96999b;
   font-size: 14px;
   line-height: 1.6;
 }

@@ -9,8 +9,8 @@
   inset: 0 auto 0 0;
   z-index: 20;
   width: 74px;
-  background: #0f1417;
-  border-right: 1px solid #232c31;
+  background: #121314;
+  border-right: 1px solid #282a2c;
   display: flex;
   align-items: center;
   flex-direction: column;
@@ -38,11 +38,12 @@
 
 .brand-name {
   position: relative;
-  font-size: 17px;
+  font-size: 22px;
   line-height: 1;
-  letter-spacing: 1.35px;
+  letter-spacing: 1px;
   font-weight: 800;
   white-space: nowrap;
+  font-family: var(--display);
 }
 
 .brand-name > span {
@@ -52,7 +53,7 @@
 
 .brand-name small {
   display: block;
-  color: #67767f;
+  color: #707476;
   font-family: var(--mono);
   font-size: 9px;
   font-weight: 400;
@@ -94,14 +95,14 @@
   background: none;
   display: grid;
   place-items: center;
-  color: #57656e;
+  color: #606365;
   transition: color .18s,background .18s,border-color .18s;
 }
 
 .rail-item.is-current {
   color: var(--orange);
-  border-color: #ff713d35;
-  background: #ff713d10;
+  border-color: #ff6a1a35;
+  background: #ff6a1a10;
 }
 
 .rail-item.is-current:before {
@@ -116,14 +117,14 @@
 }
 
 .rail-item:disabled {
-  color: #3b474e;
+  color: #424547;
 }
 
 .rail-lock {
   position: absolute;
   bottom: 5px;
   right: 4px;
-  color: #4e5b63;
+  color: #56595b;
 }
 
 .rail-help {
@@ -134,7 +135,7 @@
 .rail-version {
   font-family: var(--mono);
   font-size: 9px;
-  color: #41515b;
+  color: #4b4f51;
   letter-spacing: .5px;
   margin-bottom: 20px;
 }
@@ -148,8 +149,8 @@
   padding: 0 42px;
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #232c31;
-  background: #0e1215;
+  border-bottom: 1px solid #282a2c;
+  background: #111212;
   gap: 28px;
 }
 
@@ -160,19 +161,19 @@
   font-family: var(--mono);
   font-size: 10px;
   letter-spacing: 1.6px;
-  color: #8a969d;
+  color: #919496;
 }
 
 .header-divider {
   width: 1px;
   height: 25px;
-  background: #2b3339;
+  background: #303234;
   margin-right: 5px;
 }
 
 .version-tag {
-  color: #6d7c84;
-  background: #1b2227;
+  color: #76797b;
+  background: #202122;
   padding: 4px 6px;
   border-radius: 3px;
   font-size: 9px;
@@ -184,7 +185,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #7b898f;
+  color: #838687;
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: .8px;
@@ -201,12 +202,12 @@
 .environment-separator {
   width: 1px;
   height: 12px;
-  background: #2b3439;
+  background: #303234;
   margin: 0 9px;
 }
 
 .environment-status > svg {
-  color: #5c6d78;
+  color: #676b6d;
 }
 
 .main-content {
@@ -220,17 +221,17 @@
   align-items: center;
   gap: 12px;
   font-family: var(--mono);
-  color: #52626c;
+  color: #5c6062;
   font-size: 9px;
   letter-spacing: 1.5px;
 }
 
 .breadcrumbs span:last-child {
-  color: #99a4aa;
+  color: #a0a2a3;
 }
 
 .breadcrumbs svg {
-  color: #46545c;
+  color: #4f5253;
 }
 
 .workspace-intro {
@@ -260,10 +261,10 @@
 }
 
 .workspace-intro h1 {
-  font-size: clamp(26px,2.55vw,38px);
+  font-size: clamp(44px, 4.4vw, 66px);
   font-weight: 600;
-  letter-spacing: -1.4px;
-  line-height: 1.2;
+  letter-spacing: .5px;
+  line-height: .9;
   margin: 10px 0 10px;
 }
 
@@ -272,7 +273,7 @@
 }
 
 .workspace-intro p {
-  color: #87959d;
+  color: #909394;
   letter-spacing: .05px;
   margin: 0;
   font-size: 13px;
@@ -285,9 +286,9 @@
   align-items: center;
   flex-shrink: 0;
   padding: 12px 16px;
-  border: 1px solid #2a3339;
+  border: 1px solid #303233;
   border-radius: 5px;
-  background: linear-gradient(120deg,#17202775,#141a1e55);
+  background: linear-gradient(120deg,#1d1f2175,#18191a55);
 }
 
 .phase-number {
@@ -295,7 +296,7 @@
   font-size: 20px;
   color: var(--orange);
   padding-right: 12px;
-  border-right: 1px solid #303a41;
+  border-right: 1px solid #37393a;
 }
 
 .phase-chip > div {
@@ -308,13 +309,13 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1.4px;
-  color: #72848d;
+  color: #7d8082;
 }
 
 .phase-chip strong {
   font-size: 11px;
   font-weight: 500;
-  color: #b1bdc4;
+  color: #b8bbbd;
 }
 
 .laboratory-grid {
@@ -338,7 +339,7 @@
 
 .guide-heading .section-eyebrow {
   font-size: 9px;
-  color: #70818b;
+  color: #7b7e80;
   letter-spacing: 1.7px;
 }
 
@@ -350,7 +351,7 @@
 }
 
 .guide-duration {
-  color: #5c737f;
+  color: #6a6f71;
   display: flex;
   align-items: center;
   gap: 6px;
@@ -367,9 +368,9 @@
 .guide-step {
   display: flex;
   gap: 14px;
-  border: 1px solid #273138;
+  border: 1px solid #2e3031;
   border-radius: 5px;
-  background: linear-gradient(110deg,#141b20,#101619);
+  background: linear-gradient(110deg,#191a1b,#141515);
   padding: 20px 18px;
   min-height: 118px;
 }
@@ -380,10 +381,10 @@
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  border: 1px solid #344047;
+  border: 1px solid #3b3e40;
   border-radius: 5px;
-  color: #a1b1b9;
-  background: #1d282e55;
+  color: #aaaeb0;
+  background: #24262755;
   margin-top: 2px;
 }
 
@@ -391,7 +392,7 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1.35px;
-  color: #71818a;
+  color: #7b7e80;
 }
 
 .guide-step h3 {
@@ -402,7 +403,7 @@
 }
 
 .guide-step p {
-  color: #758993;
+  color: #818587;
   margin: 0;
   font-size: 12px;
   max-width: none;
@@ -413,14 +414,14 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #627a87;
+  color: #707679;
   margin: 14px 0 0;
   font-size: 11px;
   line-height: 1.6;
 }
 
 .lighting-symbol {
-  color: #8da4af;
+  color: #9a9fa2;
   font-size: 14px;
 }
 
@@ -429,12 +430,12 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  color: #a6b8c2;
+  color: #b1b5b7;
   white-space: nowrap;
 }
 
 .workspace-footer {
-  border-top: 1px solid #263139;
+  border-top: 1px solid #2d3032;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -447,7 +448,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #869aa6;
+  color: #92979a;
   margin: 0;
   font-size: 11px;
   line-height: 1.6;
@@ -455,11 +456,11 @@
 }
 
 .workspace-footer p > svg {
-  color: #667f8e;
+  color: #767b7e;
 }
 
 .workspace-footer p > span {
-  color: #526e7e;
+  color: #63696d;
   margin-left: 4px;
   font-size: 11px;
   line-height: 1.6;
@@ -471,7 +472,7 @@
   gap: 10px;
   font-family: var(--mono);
   font-size: 9px;
-  color: #3f5969;
+  color: #4f5559;
   white-space: nowrap;
 }
 
@@ -487,7 +488,7 @@
 }
 
 .phase-roadmap > .is-active {
-  color: #abbbbF;
+  color: #b3b6b7;
 }
 
 .roadmap-dot {
@@ -500,7 +501,7 @@
 }
 
 .phase-roadmap > svg {
-  color: #304654;
+  color: #3e4346;
 }
 
 .guide-step > div:last-child {

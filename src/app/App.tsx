@@ -72,13 +72,13 @@ function Laboratory() {
           <button className={`rail-item ${view === 'career' ? 'is-current' : ''}`} type="button" onClick={() => selectView('career')} aria-current={view === 'career' ? 'page' : undefined} title="Abrir carreira e replays"><Trophy size={20} /><span className="sr-only">Abrir carreira e replays</span></button>
         </nav>
         <a className="rail-item rail-help" href="#guia" title="Guia de início"><CircleHelp size={20} /><span className="sr-only">Guia de início</span></a>
-        <span className="rail-version">0.10</span>
+        <span className="rail-version">0.11</span>
       </aside>
 
       <div className="workspace">
         <header className="global-header">
           <Brand />
-          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.10.0</span></div>
+          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.11.0</span></div>
           <div className="environment-status"><span className="environment-dot" /><span>SESSÃO LOCAL</span><span className="environment-separator" /><Monitor size={13} /><span>NO NAVEGADOR</span></div>
         </header>
 
@@ -86,7 +86,7 @@ function Laboratory() {
           <div className="breadcrumbs" aria-label="Localização"><span>WORKSPACE</span><ChevronRight size={11} /><span>{current.section}</span></div>
           <section className="workspace-intro" aria-labelledby="workspace-title">
             <div><div className="section-eyebrow"><span />SEU CORPO. SEU CONTROLE.</div><h1 id="workspace-title">{current.title}<span className="title-period">.</span></h1><p>{current.description}</p></div>
-            <div className="phase-chip"><span className="phase-number">10</span><div><span>FASE ATUAL</span><strong>Conteúdo</strong></div></div>
+            <div className="phase-chip"><span className="phase-number">11</span><div><span>FASE ATUAL</span><strong>Identidade</strong></div></div>
           </section>
 
           <div className="workspace-view-tabs" role="tablist" aria-label="Área de trabalho">
@@ -111,7 +111,7 @@ function Laboratory() {
             <div className="guide-lighting"><span className="lighting-symbol" aria-hidden="true">✳</span>Uma boa iluminação e um fundo livre ajudam o rastreamento.<a href="#laboratorio">Tudo pronto <ArrowUpRight size={13} /></a></div>
           </section>
 
-          <footer className="workspace-footer"><p><ShieldCheck size={14} /> Seu movimento fica com você.<span>Processamento local, sem gravação ou envio de vídeo.</span></p><div className="phase-roadmap" aria-label="Progresso das fases"><span className="is-complete"><Check size={10} />08 <span>Precisão</span></span><ChevronRight size={11} /><span className="is-complete"><Check size={10} />09 <span>Impacto</span></span><ChevronRight size={11} /><span className="is-active"><span className="roadmap-dot" />10 <span>Conteúdo</span></span></div></footer>
+          <footer className="workspace-footer"><p><ShieldCheck size={14} /> Seu movimento fica com você.<span>Processamento local, sem gravação ou envio de vídeo.</span></p><div className="phase-roadmap" aria-label="Progresso das fases"><span className="is-complete"><Check size={10} />09 <span>Impacto</span></span><ChevronRight size={11} /><span className="is-complete"><Check size={10} />10 <span>Conteúdo</span></span><ChevronRight size={11} /><span className="is-active"><span className="roadmap-dot" />11 <span>Identidade</span></span></div></footer>
         </main>
       </div>
     </div>

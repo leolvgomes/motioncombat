@@ -1,0 +1,162 @@
+/*
+ * Phase 11 visual identity: condensed display type, orange on carbon, thin tactical HUD lines,
+ * chamfered panels and fighting-game banners. Loaded last, it styles shared surfaces only.
+ */
+
+.app-shell h1,
+.app-shell h2 {
+  font-family: var(--display);
+  font-weight: 600;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.app-shell h2 {
+  font-size: 25px;
+}
+
+/* Tactical panels: cut corners and an orange tick, like the HUD frames in the references. */
+.combat-panel,
+.camera-panel,
+.combat-motion-panel,
+.expansion-panel,
+.robot-panel,
+.hybrid-animation-panel {
+  position: relative;
+  border-radius: 0;
+  clip-path: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+}
+
+.combat-panel::before,
+.camera-panel::before,
+.combat-motion-panel::before,
+.expansion-panel::before,
+.robot-panel::before,
+.hybrid-animation-panel::before {
+  content: '';
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: var(--chamfer);
+  width: 46px;
+  height: 2px;
+  background: var(--orange);
+  pointer-events: none;
+}
+
+/* Buttons: angled orange slabs with display type. */
+.combat-primary-action,
+.camera-primary,
+.primary-button {
+  border-radius: 0;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  padding-inline: 22px;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: .8px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.combat-health-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 2px), #000000b3 calc(10% - 2px) 10%);
+  pointer-events: none;
+}
+
+.combat-fighter-hud.is-opponent .combat-health-track {
+  transform: skewX(24deg);
+}
+
+/* Countdown: a giant number over the ring rather than a dialog. */
+.combat-countdown {
+  width: auto;
+  min-width: 0;
+  padding: 8px 40px 4px;
+  border-top: 0;
+  background: none;
+  box-shadow: none;
+  clip-path: none;
+}
+
+.combat-countdown > span {
+  padding: 4px 12px;
+  background: #000000b3;
+  color: #fff;
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+.combat-countdown > strong {
+  color: var(--orange);
+  font-family: var(--display);
+  font-size: 170px;
+  font-weight: 600;
+  line-height: .75;
+  text-shadow: 0 0 40px #ff6a1a66, 4px 4px 0 #000;
+}
+
+/* "LUTE!" call when a round starts. */
+.combat-fight-call {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  transform: translate(-50%, -50%) skewX(-10deg);
+  color: #fff;
+  font-family: var(--display);
+  font-size: clamp(90px, 13vw, 180px);
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: .8;
+  text-shadow: 6px 6px 0 var(--orange), 0 0 50px #ff6a1a88;
+  pointer-events: none;
+  animation: fight-call .9s cubic-bezier(.2, .9, .3, 1.2) both;
+}
+
+@keyframes fight-call {
+  0% { opacity: 0; transform: translate(-50%, -50%) skewX(-10deg) scale(1.6); }
+  25% { opacity: 1; transform: translate(-50%, -50%) skewX(-10deg) scale(1); }
+  80% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-50%, -50%) skewX(-10deg) scale(.96); }
+}
+
+/* ---------- Fight selection ---------- */
+
+.match-setup label {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+.match-setup-modes strong,
+.match-opponents strong,
+.match-circuit-ladder strong {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: .6px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.match-setup legend,
+.match-difficulty label {
+  letter-spacing: 1px;
+}
+
+@media (max-width: 650px) {
+  .combat-fighter-heading > div > strong { font-size: 26px; }
+  .combat-clock > strong { font-size: 34px; }
+  .combat-countdown > strong { font-size: 120px; }
+  .workspace-intro h1 { font-size: 42px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .combat-fight-call { animation: none; }
+}

@@ -22,7 +22,7 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1.6px;
-  color: #637782;
+  color: #6f7376;
   margin: 0 0 5px;
   display: flex;
   align-items: center;
@@ -43,9 +43,9 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border: 1px solid #313c43;
-  background: #1b2328;
-  color: #95a2aa;
+  border: 1px solid #383a3c;
+  background: #202223;
+  color: #9da0a2;
   border-radius: 4px;
   letter-spacing: .1px;
   padding: 5px 8px;
@@ -57,7 +57,7 @@
 .status-dot {
   width: 5px;
   height: 5px;
-  background: #687781;
+  background: #727577;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -76,9 +76,9 @@
 .camera-stage {
   position: relative;
   overflow: hidden;
-  background: #0c1216;
-  border-top: 1px solid #25323a;
-  border-bottom: 1px solid #25323a;
+  background: #101112;
+  border-top: 1px solid #2d3032;
+  border-bottom: 1px solid #2d3032;
 }
 
 .camera-viewport {
@@ -86,7 +86,7 @@
   isolation: isolate;
   width: 100%;
   min-height: 240px;
-  background: radial-gradient(ellipse at 50% 42%,#1b2b3399,transparent 65%),#0c1216;
+  background: radial-gradient(ellipse at 50% 42%,#24282a99,transparent 65%),#101112;
   overflow: hidden;
 }
 
@@ -111,7 +111,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: linear-gradient(#5c78850b 1px,transparent 1px),linear-gradient(90deg,#5c78850b 1px,transparent 1px);
+  background-image: linear-gradient(#6c72750b 1px,transparent 1px),linear-gradient(90deg,#6c72750b 1px,transparent 1px);
   background-size: 38px 38px;
   z-index: 0;
 }
@@ -120,7 +120,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  box-shadow: inset 0 0 85px 20px #07101577;
+  box-shadow: inset 0 0 85px 20px #0c0e1077;
 }
 
 .stage-corner {
@@ -129,7 +129,7 @@
   position: absolute;
   z-index: 6;
   pointer-events: none;
-  border-color: #8098a140;
+  border-color: #8d929440;
   border-style: solid;
   border-width: 0;
 }
@@ -178,7 +178,7 @@
   font-family: var(--mono);
   font-size: 6px;
   letter-spacing: .2px;
-  color: #4c6675;
+  color: #5c6265;
 }
 
 .camera-offline, .camera-loading {
@@ -213,7 +213,7 @@
 
 .camera-offline p, .camera-loading p {
   line-height: 1.6;
-  color: #7c919c;
+  color: #888d90;
   margin: 0;
   z-index: 1;
   font-size: 12px;
@@ -224,14 +224,14 @@
   content: '';
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent,#0d151bf0);
+  background: linear-gradient(transparent,#121416f0);
   z-index: 1;
 }
 
 .camera-loading {
   justify-content: center;
   gap: 2px;
-  background: #0c1216e8;
+  background: #101112e8;
 }
 
 .camera-loading > svg {
@@ -246,7 +246,7 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1.2px;
-  color: #8297a2;
+  color: #8e9396;
   display: flex;
   gap: 6px;
   align-items: center;
@@ -260,7 +260,7 @@
   transform: translateX(-50%);
   font-family: var(--mono);
   letter-spacing: .25px;
-  color: #68808c;
+  color: #767b7e;
   z-index: 7;
   display: flex;
   gap: 6px;
@@ -283,7 +283,7 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: .3px;
-  color: #8295a0;
+  color: #8e9294;
   z-index: 7;
   top: 52px;
   bottom: auto;
@@ -294,12 +294,12 @@
   right: 27px;
   top: 24px;
   border: 0;
-  background: #101a22b3;
+  background: #17191bb3;
   width: 29px;
   height: 29px;
   display: grid;
   place-items: center;
-  color: #92a5af;
+  color: #9da1a4;
   z-index: 8;
   border-radius: 3px;
 }
@@ -320,8 +320,8 @@
 .camera-primary, .primary-button {
   border: 1px solid #ff8c5d;
   background: var(--orange);
-  box-shadow: 0 3px 12px #ff713d15;
-  color: #161819;
+  box-shadow: 0 3px 12px #ff6a1a15;
+  color: #171818;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -341,7 +341,7 @@
 }
 
 .camera-primary.is-stop {
-  background: #ff713d13;
+  background: #ff6a1a13;
   color: #ff956e;
   border-color: #8d513b;
 }
@@ -352,7 +352,7 @@
   gap: 7px;
   font-family: var(--mono);
   font-size: 11px;
-  color: #6e808a;
+  color: #797d7f;
   font-variant-numeric: tabular-nums;
 }
 
@@ -372,7 +372,7 @@
   background: none;
   border: 0;
   padding: 6px 0;
-  color: #a3afb6;
+  color: #aaadaf;
   font-size: 11px;
   min-height: 32px;
 }
@@ -384,9 +384,9 @@
   padding: 2px;
   width: 26px;
   height: 14px;
-  background: #2a353b;
+  background: #313334;
   border-radius: 15px;
-  border: 1px solid #3a4b54;
+  border: 1px solid #44484a;
   transition: background .15s;
 }
 
@@ -394,13 +394,13 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #9aabb5;
+  background: #a5a8aa;
   transition: transform .15s,background .15s;
 }
 
 .toggle.is-on {
-  background: #4d94951c;
-  border-color: #4d8a8c;
+  background: #6979791c;
+  border-color: #667373;
 }
 
 .toggle.is-on > span {
@@ -417,14 +417,14 @@
   text-align: center;
   font-size: 11px;
   line-height: 1.6;
-  color: #8296a2;
+  color: #8e9396;
   align-items: flex-start;
 }
 
 .camera-privacy svg {
   width: 11px;
   height: 11px;
-  color: #6d8590;
+  color: #7b8082;
   margin-top: 3px;
 }
 
@@ -448,7 +448,7 @@
   height: 85%;
   left: 22%;
   top: 8%;
-  border: 1px dashed #b2d0d04d;
+  border: 1px dashed #bec4c44d;
   border-radius: 35% 35% 8px 8px;
   pointer-events: none;
   z-index: 4;
@@ -462,8 +462,8 @@
   text-align: center;
   font-family: var(--mono);
   font-size: 9px;
-  color: #b3d1d0;
-  background: #0c1519a6;
+  color: #bfc5c5;
+  background: #111314a6;
   line-height: 1.8;
   margin: 0 10px;
   border-radius: 2px;
@@ -472,7 +472,7 @@
 .panel-eyebrow > svg {
   width: 11px;
   height: 11px;
-  color: #68818f;
+  color: #777d80;
 }
 
 .camera-offline > div {
@@ -488,10 +488,10 @@
   height: 36px;
   display: grid;
   place-items: center;
-  border: 1px solid #40525f;
-  background: #1b2a34d9;
+  border: 1px solid #4c5053;
+  background: #25282ad9;
   border-radius: 50%;
-  color: #b6c8d1;
+  color: #c1c4c6;
   margin-bottom: 12px;
 }
 
@@ -515,13 +515,13 @@
   width: 4px;
   height: 1px;
   display: block;
-  background: #4c667560;
+  background: #5c626560;
   flex-shrink: 0;
 }
 
 .stage-label > span:last-child {
   font-size: 9px;
-  color: #425e6f;
+  color: #545a5d;
   margin-left: 3px;
 }
 
@@ -536,7 +536,7 @@
 
 .session-clock > span:last-child {
   font-size: 9px;
-  color: #496879;
+  color: #5c6366;
   letter-spacing: 1px;
   margin-left: 1px;
   display: none;
@@ -551,7 +551,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: #080d10;
+  background: #0b0c0d;
   overflow: auto;
 }
 

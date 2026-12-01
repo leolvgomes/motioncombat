@@ -2,7 +2,7 @@ export type ArmorId = 'titanium' | 'cobalt' | 'crimson' | 'forest' | 'sand' | 'g
 export type LightId = 'cyan' | 'lime' | 'amber' | 'magenta' | 'violet' | 'white'
 export type HeadId = 'visor' | 'twin' | 'crest'
 export type ShoulderId = 'standard' | 'heavy' | 'light'
-export type ArenaId = 'foundry' | 'harbor' | 'canyon'
+export type ArenaId = 'gym' | 'stadium' | 'warehouse'
 
 /** Purely visual: hitboxes, reach and damage are the same for every look. */
 export interface RobotLook {

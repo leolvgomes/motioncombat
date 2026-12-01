@@ -15,12 +15,12 @@
   justify-content: space-between;
   gap: 20px;
   padding: 22px 24px 20px;
-  border-bottom: 1px solid #27343d;
+  border-bottom: 1px solid #303234;
 }
 
 .hybrid-panel-heading h2 {
   margin: 7px 0 5px;
-  color: #e0e9ed;
+  color: #e5e7e8;
   font-size: 18px;
   font-weight: 500;
   letter-spacing: -.3px;
@@ -28,7 +28,7 @@
 
 .hybrid-panel-heading p {
   margin: 0;
-  color: #859ca9;
+  color: #93989b;
   font-size: 12px;
   line-height: 1.6;
 }
@@ -40,17 +40,17 @@
   flex-shrink: 0;
   margin-top: 3px;
   padding: 6px 9px;
-  border: 1px solid #36444e;
+  border: 1px solid #3f4245;
   border-radius: 4px;
-  background: #1c282e55;
-  color: #a3b4be;
+  background: #23262755;
+  color: #aeb1b3;
   font-size: 11px;
 }
 
 .hybrid-mode-badge.is-enabled {
-  color: #89cbc6;
-  border-color: #32514e;
-  background: #1d363144;
+  color: #a3b1b0;
+  border-color: #3e4544;
+  background: #272c2b44;
 }
 
 .hybrid-mode-badge.is-enabled .status-dot {
@@ -69,8 +69,8 @@
 }
 
 .hybrid-settings-panel {
-  border-left: 1px solid #27343d;
-  background: #0d151a55;
+  border-left: 1px solid #303234;
+  background: #12141555;
 }
 
 .hybrid-section-label {
@@ -80,11 +80,11 @@
   font-family: var(--mono);
   font-size: 9px;
   letter-spacing: 1px;
-  color: #7794a3;
+  color: #888f92;
 }
 
 .hybrid-section-label svg {
-  color: #82b9c2;
+  color: #9ba7a9;
 }
 
 .hybrid-current-state {
@@ -97,7 +97,7 @@
 }
 
 .hybrid-current-state > strong {
-  color: #d4e4ec;
+  color: #dde1e3;
   font-size: clamp(18px, 1.7vw, 24px);
   font-weight: 500;
   letter-spacing: -.4px;
@@ -105,10 +105,10 @@
 
 .hybrid-current-state > span {
   padding: 5px 8px;
-  border: 1px solid #2e414d;
+  border: 1px solid #3a3e41;
   border-radius: 4px;
-  color: #7797a8;
-  background: #16242d77;
+  color: #8a9195;
+  background: #1f222477;
   font-size: 11px;
 }
 
@@ -124,12 +124,12 @@
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 8px;
-  color: #8aa3b0;
+  color: #999ea1;
   font-size: 11px;
 }
 
 .hybrid-progress-label > strong {
-  color: #b5cbd6;
+  color: #c2c7c9;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 400;
@@ -140,7 +140,7 @@
   height: 5px;
   overflow: hidden;
   border-radius: 2px;
-  background: #263640;
+  background: #303436;
 }
 
 .hybrid-progress > span {
@@ -156,14 +156,14 @@
   align-items: flex-start;
   gap: 8px;
   margin: 15px 0 0;
-  color: #7f9dac;
+  color: #91979a;
   font-size: 11px;
   line-height: 1.7;
 }
 
 .hybrid-mask-note > svg {
   margin-top: 2px;
-  color: #6ca9b4;
+  color: #889698;
 }
 
 .hybrid-demo-routine {
@@ -173,11 +173,11 @@
   align-items: center;
   margin-top: 22px;
   padding-top: 17px;
-  border-top: 1px solid #2b3b45;
+  border-top: 1px solid #35393b;
 }
 
 .hybrid-demo-routine > label {
-  color: #b5c4ce;
+  color: #bfc2c4;
   font-size: 11px;
 }
 
@@ -190,11 +190,11 @@
   width: 100%;
   min-height: 36px;
   appearance: none;
-  border: 1px solid #3d505c;
+  border: 1px solid #494d50;
   border-radius: 4px;
   padding: 7px 29px 7px 10px;
-  background: #15232c;
-  color: #bed2dd;
+  background: #1e2123;
+  color: #caced1;
   font-size: 11px;
 }
 
@@ -202,13 +202,13 @@
   position: absolute;
   right: 10px;
   top: 12px;
-  color: #8ea6b4;
+  color: #9da2a5;
   pointer-events: none;
 }
 
 .hybrid-demo-routine > small {
   grid-column: 1 / -1;
-  color: #7c94a2;
+  color: #8b9093;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -216,20 +216,20 @@
 .hybrid-enable-control {
   margin-top: 12px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #293943;
+  border-bottom: 1px solid #333739;
 }
 
 .hybrid-enable-control .toggle-row {
   width: 100%;
   justify-content: space-between;
   gap: 14px;
-  color: #bacbd5;
+  color: #c5c8ca;
   font-size: 12px;
 }
 
 .hybrid-enable-control > p {
   margin: 3px 0 0;
-  color: #7e97a5;
+  color: #8d9396;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -247,7 +247,7 @@
 }
 
 .hybrid-slider-setting label {
-  color: #abc0cc;
+  color: #b8bcbf;
   font-size: 12px;
 }
 
@@ -273,20 +273,20 @@
 }
 
 .hybrid-slider-scale {
-  color: #78919f;
+  color: #878d90;
   font-size: 11px;
 }
 
 .hybrid-settings-note {
   margin: 17px 0 0;
-  color: #7b94a2;
+  color: #8a9093;
   font-size: 11px;
   line-height: 1.6;
 }
 
 .hybrid-technical-details {
-  border-top: 1px solid #283842;
-  background: #0d151a44;
+  border-top: 1px solid #323638;
+  background: #12141544;
 }
 
 .hybrid-technical-details > summary {
@@ -295,7 +295,7 @@
   justify-content: space-between;
   gap: 16px;
   padding: 13px 24px;
-  color: #8ba3af;
+  color: #999ea1;
   list-style: none;
   font-size: 11px;
   cursor: pointer;
@@ -338,13 +338,13 @@
 }
 
 .hybrid-technical-content dt {
-  color: #718e9d;
+  color: #82898c;
   font-size: 11px;
 }
 
 .hybrid-technical-content dd {
   margin: 0;
-  color: #aec6d2;
+  color: #bcc1c4;
   font-family: var(--mono);
   font-size: 11px;
 }
@@ -355,7 +355,7 @@
 
 .hybrid-technical-content > p {
   margin: 13px 0 0;
-  color: #6f8b9a;
+  color: #808689;
   font-size: 11px;
   line-height: 1.6;
 }
@@ -378,7 +378,7 @@
 
   .hybrid-settings-panel {
     border-left: 0;
-    border-top: 1px solid #27343d;
+    border-top: 1px solid #303234;
   }
 
   .hybrid-current-state {

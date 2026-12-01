@@ -14,13 +14,13 @@ const finished = (overrides: Partial<CombatSnapshot> = {}): CombatSnapshot => ({
   ...READY_MATCH, phase: 'finished', winner: 'player', round: 2, playerWins: 2, opponentWins: 0, playerStats: stats(), opponentStats: stats({ damage: 40 }), ...overrides,
 })
 const record = (id: string, playedAt: number, winner: MatchWinner = 'player', score = 100): MatchRecord => ({
-  id, playedAt, name: 'ATLAS-01', arena: 'foundry', rival: 'vulcan', difficulty: 'normal', winner, rounds: 2, playerWins: 2, opponentWins: 0, player: stats(), opponent: stats({ damage: 40 }), score,
+  id, playedAt, name: 'ATLAS-01', arena: 'gym', rival: 'vulcan', difficulty: 'normal', winner, rounds: 2, playerWins: 2, opponentWins: 0, player: stats(), opponent: stats({ damage: 40 }), score,
 })
 const sanitize = { name: sanitizeName, arena: sanitizeArena }
 
 describe('career records', () => {
   it('records only finished webcam matches', () => {
-    const context = { id: 'a', playedAt: 5, name: 'ATLAS-01', arena: 'foundry' as const, rival: 'magna' as const, difficulty: 'normal' as const }
+    const context = { id: 'a', playedAt: 5, name: 'ATLAS-01', arena: 'gym' as const, rival: 'magna' as const, difficulty: 'normal' as const }
     expect(createRecord(finished(), context)).toMatchObject({ id: 'a', rival: 'magna', winner: 'player', rounds: 2, score: matchScore(finished()) })
     expect(createRecord(finished(), { ...context, difficulty: 'hard' })!.score).toBeGreaterThan(createRecord(finished(), context)!.score)
     expect(createRecord(finished(), { ...context, difficulty: 'easy' })!.score).toBeLessThan(createRecord(finished(), context)!.score)
@@ -62,7 +62,7 @@ describe('career records', () => {
     const good = record('good', 10)
     const raw = JSON.stringify([good, { ...good }, null, 7, { ...good, id: '' }, { ...good, id: 'x', winner: 'me' },
       { ...good, id: 'y', player: { ...good.player, hits: -1 } }, { ...good, id: 'z', playedAt: 1e20 }, { ...good, id: 'w', name: '<i>', arena: 'moon' }])
-    expect(parseRecords(raw, sanitize)).toEqual([good, { ...good, id: 'w', name: 'I', arena: 'foundry' }])
+    expect(parseRecords(raw, sanitize)).toEqual([good, { ...good, id: 'w', name: 'I', arena: 'gym' }])
     for (const invalid of [null, 'nope', '{}', '3']) expect(parseRecords(invalid, sanitize)).toEqual([])
   })
 
@@ -106,15 +106,15 @@ describe('career and profile stores', () => {
     expect(parseProfile(stored.get(PROFILE_STORAGE_KEY) ?? null).name).toBe(DEFAULT_NAME)
     useProfileStore.getState().setName('trovão')
     useProfileStore.getState().setLook({ armor: 'crimson' })
-    useProfileStore.getState().setArena('canyon')
+    useProfileStore.getState().setArena('warehouse')
     useProfileStore.getState().setAdvancedAttacks(false)
     useProfileStore.getState().setOpponent('magna')
     useProfileStore.getState().setDifficulty('hard')
     expect(parseProfile(stored.get(PROFILE_STORAGE_KEY) ?? null)).toEqual({
-      name: 'TROVÃO', look: { ...DEFAULT_LOOK, armor: 'crimson' }, arena: 'canyon', advancedAttacks: false, opponent: 'magna', difficulty: 'hard',
+      name: 'TROVÃO', look: { ...DEFAULT_LOOK, armor: 'crimson' }, arena: 'warehouse', advancedAttacks: false, opponent: 'magna', difficulty: 'hard',
     })
     useProfileStore.getState().restoreRobot()
-    expect(useProfileStore.getState()).toMatchObject({ name: DEFAULT_NAME, look: DEFAULT_LOOK, arena: 'canyon' })
+    expect(useProfileStore.getState()).toMatchObject({ name: DEFAULT_NAME, look: DEFAULT_LOOK, arena: 'warehouse' })
   })
 
   it('accepts only known stored options', () => {
@@ -128,6 +128,12 @@ describe('visual catalog', () => {
   it('has unique options and a theme for every arena', () => {
     for (const options of [ARMORS, LIGHTS, HEADS, SHOULDERS, ARENAS]) expect(new Set(options.map(({ id }) => id)).size).toBe(options.length)
     expect(Object.keys(ARENA_THEMES).sort()).toEqual(ARENAS.map(({ id }) => id).sort())
+  })
+
+  it('opens sceneries saved before phase 11 in the ones that replaced them', () => {
+    expect(['foundry', 'harbor', 'canyon'].map(sanitizeArena)).toEqual(['warehouse', 'stadium', 'gym'])
+    expect(sanitizeArena('toString')).toBe('gym')
+    expect(sanitizeArena('stadium')).toBe('stadium')
   })
 
   it('recolours existing materials without touching geometry', () => {

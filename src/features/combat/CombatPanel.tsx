@@ -180,7 +180,7 @@ export function CombatPanel() {
   const names: FighterNames = { player: playback?.meta.name ?? robotName, opponent: rivalName(rival) }
   const quality = useRobotStore((state) => state.quality)
   const setQuality = useRobotStore((state) => state.setQuality)
-  const { soundEnabled, volume, effectsEnabled, shakeEnabled, cinematicEnabled, bloomEnabled, setSoundEnabled, setVolume, setEffectsEnabled, setShakeEnabled, setCinematicEnabled, setBloomEnabled } = useSettingsStore()
+  const { soundEnabled, volume, effectsEnabled, shakeEnabled, cinematicEnabled, bloomEnabled, cameraView, setSoundEnabled, setVolume, setEffectsEnabled, setShakeEnabled, setCinematicEnabled, setBloomEnabled, setCameraView } = useSettingsStore()
   const reducedMotion = useReducedMotion()
   const announcement = useMatchAnnouncer()
   useCombatAudio()
@@ -200,6 +200,21 @@ export function CombatPanel() {
     const timer = window.setTimeout(() => setVisibleImpact(null), 1800)
     return () => window.clearTimeout(timer)
   }, [impactId])
+
+  // Fighting-game calls over the ring: "LUTE!" when a round starts, "NOCAUTE!" on a knockout.
+  const [fightCall, setFightCall] = useState<{ id: number; text: string } | null>(null)
+  useEffect(() => {
+    let timer = 0
+    let sequence = 0
+    const unsubscribe = matchRuntime.subscribe((event) => {
+      const text = event.type === 'fight' && useMatchStore.getState().kind !== 'training' ? 'LUTE!' : event.type === 'round-end' && event.knockout ? 'NOCAUTE!' : null
+      if (!text) return
+      window.clearTimeout(timer)
+      setFightCall({ id: ++sequence, text })
+      timer = window.setTimeout(() => setFightCall(null), 950)
+    })
+    return () => { unsubscribe(); window.clearTimeout(timer) }
+  }, [])
 
   const [visibleSpecial, setVisibleSpecial] = useState<{ id: number; fighter: FighterId } | null>(null)
   useEffect(() => {
@@ -270,7 +285,7 @@ export function CombatPanel() {
   const volumePercent = Math.round(volume * 100)
 
   return <section className="combat-panel" aria-labelledby="combat-arena-title">
-    <header className="combat-panel-heading"><div><span className="panel-eyebrow"><Swords size={13} aria-hidden="true" />COMBATE LOCAL · FASE 07</span><h2 id="combat-arena-title">Arena de combate</h2></div><span className={`combat-match-status ${snapshot.phase === 'fighting' && !paused ? 'is-live' : ''}`} role="status"><span className="status-dot" />{status}</span></header>
+    <header className="combat-panel-heading"><div><span className="panel-eyebrow"><Swords size={13} aria-hidden="true" />COMBATE LOCAL · STEEL SYNC</span><h2 id="combat-arena-title">Arena de combate</h2></div><span className={`combat-match-status ${snapshot.phase === 'fighting' && !paused ? 'is-live' : ''}`} role="status"><span className="status-dot" />{status}</span></header>
 
     <div className="combat-stage">
       <ArenaBoundary key={arenaAttempt} onRetry={() => setArenaAttempt((attempt) => attempt + 1)}>
@@ -284,10 +299,11 @@ export function CombatPanel() {
           : <><h3>Seu movimento.<br />Seu lugar no ringue.</h3><p>Calibre seu corpo e enfrente {names.opponent} em uma melhor de três.</p></>}</div>}
       {training && !paused && !ready && snapshot.phase !== 'countdown' && <TrainingCard view={training} />}
       {replaying ? null : paused ? <div className="combat-stage-banner" role="status"><Pause size={23} aria-hidden="true" /><h3>{snapshot.pauseReason === 'manual' ? 'Combate pausado' : snapshot.pauseReason === 'tracking' ? 'Você saiu do quadro' : 'Pausa de segurança'}</h3><p>{snapshot.pauseReason ? pauseMessages[snapshot.pauseReason] : ''}</p>{snapshot.pauseReason === 'tracking' && autoResume !== null ? <><div className="combat-auto-resume" aria-hidden="true"><span style={{ transform: `scaleX(${autoResume})` }} /></div><small>Guarda reconhecida · mantenha para voltar</small></> : <small>{snapshot.pauseReason === 'tracking' ? 'Ou use Retomar abaixo da arena.' : 'Use Retomar abaixo da arena para continuar.'}</small>}</div>
-        : snapshot.phase === 'countdown' ? <div className="combat-countdown"><span>{demo ? 'INICIANDO DEMONSTRAÇÃO' : 'PREPARE A GUARDA'}</span><strong>{Math.max(1, Math.ceil(snapshot.countdown))}</strong></div>
+        : snapshot.phase === 'countdown' ? <div className="combat-countdown"><span>{training ? 'TREINO GUIADO' : `ROUND ${snapshot.round}`} · {demo ? 'DEMONSTRAÇÃO' : 'PREPARE A GUARDA'}</span><strong>{Math.max(1, Math.ceil(snapshot.countdown))}</strong></div>
           : snapshot.phase === 'round-over' ? <div className="combat-stage-banner is-outcome"><ShieldCheck size={26} aria-hidden="true" /><h3>{snapshot.roundWinner === 'draw' ? 'Round empatado' : `${snapshot.roundWinner ? names[snapshot.roundWinner] : ''} venceu o round`}</h3><p>Placar {snapshot.playerWins} × {snapshot.opponentWins}</p><small>{snapshot.betweenRoundsLeft > 0 ? `Próximo round em ${Math.ceil(snapshot.betweenRoundsLeft)} s` : 'Preparando o próximo round'}</small></div>
             : finished && !armed && <div className={`combat-stage-banner is-outcome is-result ${snapshot.winner === 'player' ? 'is-victory' : ''}`}><Trophy size={30} aria-hidden="true" /><span>{demo ? 'DEMONSTRAÇÃO CONCLUÍDA' : 'RESULTADO DA PARTIDA'}</span><h3>{winnerLabel(snapshot, names)}</h3><p>Placar final <strong>{snapshot.playerWins} × {snapshot.opponentWins}</strong></p>{outcomeLine && <p className="combat-circuit-outcome">{outcomeLine}</p>}{matchRecord && <small>{matchRecord.score} pontos{rankPosition > 0 ? ` · ${rankPosition}º no ranking local` : ''}</small>}</div>}
       {/* Visual toast only; the live region below narrates the same events once. */}
+      {fightCall && !replaying && <div key={fightCall.id} className="combat-fight-call" aria-hidden="true">{fightCall.text}</div>}
       {visibleImpact && !ready && !finished && (!paused || replaying) && <div className={`combat-impact is-${visibleImpact.result}`} aria-hidden="true">{impactLabel(visibleImpact, names)}</div>}
       {visibleCombo && !ready && !finished && (!paused || replaying) && <div className={`combat-combo ${visibleCombo.fighter === 'opponent' ? 'is-opponent' : ''}`} aria-hidden="true"><span>{names[visibleCombo.fighter]}</span><strong>{comboById(visibleCombo.combo).name}</strong><small>COMBO · +{visibleCombo.bonus} DE DANO</small></div>}
       {visibleSpecial && !ready && !finished && (!paused || replaying) && <div key={visibleSpecial.id} className={`combat-special ${visibleSpecial.fighter === 'opponent' ? 'is-opponent' : ''}`} aria-hidden="true"><small>{names[visibleSpecial.fighter]}</small><strong>SOBRECARGA</strong></div>}
@@ -303,7 +319,7 @@ export function CombatPanel() {
             : <>{paused ? <button className="combat-primary-action" type="button" disabled={!resumeAvailable} aria-keyshortcuts="P" onClick={command(() => matchRuntime.resume())}><Play size={14} aria-hidden="true" />Retomar</button> : <button className="combat-secondary-action" type="button" aria-keyshortcuts="P" onClick={() => matchRuntime.pause()}><Pause size={14} aria-hidden="true" />Pausar</button>}{training && !training.finished && <button className="combat-secondary-action" type="button" onClick={() => matchRuntime.skipTrainingStep()}><SkipForward size={14} aria-hidden="true" />Pular etapa</button>}<button className="combat-secondary-action is-subtle" type="button" onClick={() => matchRuntime.reset()}>{training ? 'Encerrar treino' : 'Voltar ao início'}</button></>}
       </div>}
       {!replaying && !armed && (ready || finished) && <MatchSetup disabled={!sceneAvailable} />}
-      <div className="combat-display-settings"><span className="combat-scene-fps"><Activity size={13} aria-hidden="true" /><strong>{sceneFps === null ? '—' : Math.round(sceneFps)}</strong>FPS DA ARENA</span><label className="combat-quality-label" htmlFor="combat-arena">Cenário</label><div className="combat-quality-select"><select id="combat-arena" value={playback?.meta.arena ?? arena} disabled={replaying} onChange={(event) => setArena(event.target.value as ArenaId)}>{ARENAS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}</select><ChevronDown size={13} aria-hidden="true" /></div><label className="combat-quality-label" htmlFor="combat-quality">Qualidade 3D</label><div className="combat-quality-select"><select id="combat-quality" value={quality} onChange={(event) => setQuality(event.target.value as RobotQuality)}><option value="balanced">Equilibrada</option><option value="light">Leve</option></select><ChevronDown size={13} aria-hidden="true" /></div></div>
+      <div className="combat-display-settings"><span className="combat-scene-fps"><Activity size={13} aria-hidden="true" /><strong>{sceneFps === null ? '—' : Math.round(sceneFps)}</strong>FPS DA ARENA</span><label className="combat-quality-label" htmlFor="combat-arena">Cenário</label><div className="combat-quality-select"><select id="combat-arena" value={playback?.meta.arena ?? arena} disabled={replaying} onChange={(event) => setArena(event.target.value as ArenaId)}>{ARENAS.map(({ id, label }) => <option key={id} value={id}>{label}</option>)}</select><ChevronDown size={13} aria-hidden="true" /></div><label className="combat-quality-label" htmlFor="combat-camera">Câmera</label><div className="combat-quality-select"><select id="combat-camera" value={cameraView} onChange={(event) => setCameraView(event.target.value === 'broadcast' ? 'broadcast' : 'chase')}><option value="chase">3ª pessoa</option><option value="broadcast">Transmissão</option></select><ChevronDown size={13} aria-hidden="true" /></div><label className="combat-quality-label" htmlFor="combat-quality">Qualidade 3D</label><div className="combat-quality-select"><select id="combat-quality" value={quality} onChange={(event) => setQuality(event.target.value as RobotQuality)}><option value="balanced">Equilibrada</option><option value="light">Leve</option></select><ChevronDown size={13} aria-hidden="true" /></div></div>
     </div>
     {suggestLight && !suggestionDismissed && quality === 'balanced' && <div className="combat-quality-hint" role="status"><Gauge size={15} aria-hidden="true" /><p>A arena está abaixo de 42 FPS há alguns segundos. A qualidade Leve reduz resolução e sombras.</p><button type="button" className="combat-secondary-action" onClick={() => setQuality('light')}>Usar qualidade Leve</button><button type="button" className="combat-hint-dismiss" aria-label="Dispensar sugestão de qualidade" onClick={() => setSuggestionDismissed(true)}><X size={14} aria-hidden="true" /></button></div>}
     <div className="combat-feedback-settings" role="group" aria-labelledby="combat-feedback-title">

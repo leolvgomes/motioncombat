@@ -2,13 +2,13 @@
 
 @media (hover: hover) {
   .rail-item:not(:disabled):hover {
-    color: #d6e2e8;
-    background: #222d35;
+    color: #dde0e1;
+    background: #292c2e;
   }
 
   .rail-item.is-current:hover {
     color: var(--orange);
-    background: #ff713d1c;
+    background: #ff6a1a1c;
   }
 
   .camera-primary:not(:disabled):hover, .primary-button:hover {
@@ -16,16 +16,16 @@
   }
 
   .camera-primary.is-stop:hover {
-    background: #ff713d22;
+    background: #ff6a1a22;
   }
 
   .fullscreen-button:hover {
-    background: #263a47;
+    background: #33373a;
     color: #e1f0f5;
   }
 
   .toggle-row:hover {
-    color: #d5e1e7;
+    color: #dcdfe0;
   }
 
   .guide-lighting a:hover {

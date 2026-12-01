@@ -24,19 +24,19 @@
   justify-content: center;
   gap: 24px;
   padding: 32px;
-  background: #0a1118f2;
+  background: #0f1113f2;
   text-align: center;
 }
 
 .trial-overlay.is-go {
-  background: #0d2420f5;
+  background: #161b1af5;
 }
 
 /* Read from two metres away. */
 .trial-overlay > h2 {
   max-width: 18ch;
   margin: 0;
-  color: #eef5f8;
+  color: #f2f3f4;
   font-size: clamp(32px, 5.4vw, 76px);
   font-weight: 600;
   letter-spacing: -1px;
@@ -44,7 +44,7 @@
 }
 
 .trial-step {
-  color: #9bb2c0;
+  color: #a9aeb2;
   font-size: clamp(14px, 1.5vw, 20px);
 }
 
@@ -77,7 +77,7 @@
   height: 6px;
   overflow: hidden;
   border-radius: 3px;
-  background: #24343f;
+  background: #2f3234;
 }
 
 .trial-progress > span {
@@ -90,19 +90,19 @@
 .trial-report {
   margin-top: 20px;
   padding-top: 18px;
-  border-top: 1px solid #26363f;
+  border-top: 1px solid #303335;
 }
 
 .trial-headline {
   display: flex;
   align-items: center;
   gap: 16px;
-  color: #c8dbe6;
+  color: #d4d8da;
   font-size: 13px;
 }
 
 .trial-headline > strong {
-  color: #eef5f8;
+  color: #f2f3f4;
   font-size: 40px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -111,7 +111,7 @@
 .trial-headline small {
   display: block;
   margin-top: 4px;
-  color: #8ba4b3;
+  color: #9ba0a3;
   font-size: 12px;
 }
 
@@ -125,7 +125,7 @@
 }
 
 .performance-panel > .resolution-note > strong {
-  color: #c8dbe6;
+  color: #d4d8da;
   font-weight: 500;
 }
 
@@ -135,24 +135,24 @@
   gap: 1px;
   margin: 14px 0 0;
   overflow: hidden;
-  border: 1px solid #293c48;
+  border: 1px solid #35393c;
   border-radius: 4px;
-  background: #293c48;
+  background: #35393c;
 }
 
 .performance-summary > div {
   padding: 10px 12px;
-  background: #111d26;
+  background: #191c1e;
 }
 
 .performance-summary dt {
-  color: #8ba4b3;
+  color: #9ba0a3;
   font-size: 11px;
 }
 
 .performance-summary dd {
   margin: 3px 0 0;
-  color: #dbe8ef;
+  color: #e3e6e7;
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }

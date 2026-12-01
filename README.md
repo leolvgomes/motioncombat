@@ -1,6 +1,6 @@
 # STEEL SYNC — Motion Combat
 
-Jogo web de combate robótico controlado pelo corpo. As **fases 1 a 5** implementam webcam, rastreamento corporal, robôs 3D procedurais, calibração, gestos, animações híbridas e uma partida local contra IA, com arena, hitboxes, vida, defesa, rounds e resultado. A **fase 6** acrescenta polimento: faíscas e anéis de impacto, tremor de câmera, som procedural, narração para leitores de tela, atalhos de teclado e sugestão de qualidade por FPS. A **fase 7** acrescenta ganchos, uppercuts e combos, personalização do robô, três cenários, carreira com ranking local e replays de movimento. A **fase 8** trata desempenho e precisão: rastreamento em segundo plano, ritmo da cena conforme a GPU, filtro adaptativo e aferição guiada. A **fase 9** trata o impacto visual: desgaste e fumaça conforme a vida cai, reação diferente para cada golpe, queda no nocaute com câmera lenta, o golpe especial Sobrecarga e brilho cinematográfico opcional. A **fase 10** traz conteúdo para um jogador: quatro adversários com estilos próprios, três dificuldades, um circuito de quatro lutas, treino guiado e demonstrações sempre diferentes. O laboratório de movimento continua disponível; uma demonstração IA × IA permite observar o combate sem câmera.
+Jogo web de combate robótico controlado pelo corpo. As **fases 1 a 5** implementam webcam, rastreamento corporal, robôs 3D procedurais, calibração, gestos, animações híbridas e uma partida local contra IA, com arena, hitboxes, vida, defesa, rounds e resultado. A **fase 6** acrescenta polimento: faíscas e anéis de impacto, tremor de câmera, som procedural, narração para leitores de tela, atalhos de teclado e sugestão de qualidade por FPS. A **fase 7** acrescenta ganchos, uppercuts e combos, personalização do robô, três cenários, carreira com ranking local e replays de movimento. A **fase 8** trata desempenho e precisão: rastreamento em segundo plano, ritmo da cena conforme a GPU, filtro adaptativo e aferição guiada. A **fase 9** trata o impacto visual: desgaste e fumaça conforme a vida cai, reação diferente para cada golpe, queda no nocaute com câmera lenta, o golpe especial Sobrecarga e brilho cinematográfico opcional. A **fase 10** traz conteúdo para um jogador: quatro adversários com estilos próprios, três dificuldades, um circuito de quatro lutas, treino guiado e demonstrações sempre diferentes. A **fase 11** traz a identidade visual: câmera em terceira pessoa atrás do seu robô, ringue de boxe com cordas e corners, três cenários novos (academia subterrânea, arena principal e galpão clandestino) e uma interface de HUD tático com fontes próprias. O laboratório de movimento continua disponível; uma demonstração IA × IA permite observar o combate sem câmera.
 
 ## Stack
 
@@ -67,7 +67,7 @@ Execute `setup:tracking` **antes do build** para incluir o modelo e WASM em `dis
 10. Se a arena ficar abaixo de 42 FPS por alguns segundos na qualidade Equilibrada, aparece uma sugestão para usar a qualidade Leve. A troca nunca é automática.
 
 11. Conecte golpes na ordem certa, com até 1,5 s entre eles, para completar combos com dano extra. A lista está em **Carreira**. Bloqueio, esquiva, erro, pausa ou levar um golpe quebram a sequência.
-12. Em **Garagem**, escolha nome, blindagem, luzes, cabeça, ombreiras e cenário. São mudanças visuais: alcance, dano e áreas de contato não mudam. O cenário também pode ser trocado abaixo da arena.
+12. Em **Garagem**, escolha nome, blindagem, luzes, cabeça, ombreiras e cenário. São mudanças visuais: alcance, dano e áreas de contato não mudam. O cenário e a câmera (3ª pessoa ou Transmissão) também podem ser trocados abaixo da arena.
 13. Ao fim de uma partida, use **Ver replay** ou abra **Carreira**. O replay tem pausa (**P**), linha do tempo e velocidades de 0,25× a 2×. Uma partida em andamento ou pausada nunca é interrompida por um replay.
 14. **Carreira** mostra estatísticas, ranking das 10 melhores partidas e replays. Somente partidas com webcam entram nas estatísticas; as demonstrações geram apenas replays.
 15. Abaixo da arena, escolha o tipo de luta. **Luta rápida**: escolha um dos quatro adversários (KESTREL-3, BASALTO-9, MAGNA-X e VULCAN-07) e a dificuldade. **Circuito**: quatro lutas em sequência até o campeão; vitória avança, empate repete a luta e derrota encerra o circuito. **Treino guiado**: um robô de treino que só ataca nas etapas de defesa; cada etapa avança quando a câmera reconhece o golpe ou a defesa, e uma etapa sem reconhecimento por 35 s é pulada sozinha. O treino não tem relógio, não tira integridade e não entra na carreira.
@@ -142,7 +142,7 @@ Se a permissão foi negada, libere-a nas configurações do site no navegador. S
 - Ganchos e uppercuts opcionais, reconhecidos pela trajetória do punho, com exigência de velocidade, cotovelo dobrado e outra mão parada e erguida. Clips próprios, dano, duração e avanço diferentes do soco reto.
 - Seis combos com bônus de dano, contador de acertos seguidos, aviso visual, som e narração. A IA usa todos os golpes, sempre anunciados, encadeia ataques e se protege após contatos repetidos.
 - Garagem com prévia 3D: nome, seis blindagens, seis luzes, três cabeças e três ombreiras. As cores são aplicadas aos materiais existentes, sem recriar geometria.
-- Três cenários originais: Fundição, Porto noturno e Cânion, com luzes, cores e objetos próprios e o mesmo ringue.
+- Três cenários originais, com luzes, cores e objetos próprios e o mesmo ringue (substituídos na fase 11 por Academia subterrânea, Arena principal e Galpão clandestino).
 - Carreira local: até 200 partidas com webcam, estatísticas, pontuação e ranking das 10 melhores.
 - Rastreamento em Worker ou na página. A escolha automática usa o Worker em GPU dedicada e a página em GPU integrada; se o Worker falhar ao iniciar, a página assume.
 - Modelo aquecido durante o carregamento, para a compilação de shaders não travar os primeiros segundos.
@@ -238,6 +238,8 @@ A fase 9 acrescenta testes da Sobrecarga, do soco duplo, da reação por golpe, 
 
 A fase 10 acrescenta testes dos estilos de IA, das dificuldades, do modo de treino no motor, do circuito, do treino guiado, da variação das demonstrações e da leitura de dados salvos antes da fase. Veja o [relatório da fase 10](docs/phase-10-review.md).
 
+A fase 11 acrescenta testes do enquadramento da câmera em terceira pessoa (o adversário inteiro na tela e visível além da cabeça e dos ombros do seu robô, em várias proporções), da preferência de câmera salva e da troca dos cenários antigos pelos novos. Veja o [relatório da fase 11](docs/phase-11-review.md).
+
 A resposta de ganchos e uppercuts com webcam permanece **pendente de revisão real**. A demonstração é identificada como programada e não preenche os indicadores da webcam com dados artificiais. O [relatório da fase 3](docs/phase-3-review.md) preserva o histórico da correção frontal.
 
 ## Limitações atuais
@@ -271,10 +273,11 @@ A resposta de ganchos e uppercuts com webcam permanece **pendente de revisão re
 7. **Expansões:** implementada; combos avançados, personalização, cenários, carreira, ranking local e replays. O multiplayer online fica para uma fase própria, com backend.
 8. **Desempenho e precisão:** implementada; socos retos ajustados com a aferição de 26/11/2026. Cruzado e uppercut aguardam nova aferição com os nomes novos.
 9. **Impacto visual:** implementada; desgaste, nocaute com câmera lenta, Sobrecarga e brilho opcional.
-10. **Conteúdo para um jogador:** implementação atual para revisão.
-11. **Online:** backend, contas, ranking global e multiplayer. Ainda não autorizada.
+10. **Conteúdo para um jogador:** implementada; adversários, dificuldades, circuito e treino guiado.
+11. **Identidade visual e câmera:** implementação atual para revisão.
+12. **Online:** backend, contas, ranking global e multiplayer. Ainda não autorizada.
 
-O desenvolvimento está interrompido na fase 10 para revisão antes do commit. Sugestão de commit: `feat: add opponents, difficulty, circuit and guided training`.
+O desenvolvimento está interrompido na fase 11 para revisão antes do commit. Sugestão de commit: `feat: add third-person camera, boxing ring sceneries and visual identity`.
 
 ## Referências técnicas
 

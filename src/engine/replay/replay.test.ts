@@ -11,7 +11,7 @@ import type { Replay, ReplayMeta } from './replay'
 
 const sanitizers = { name: sanitizeName, look: sanitizeLook, arena: sanitizeArena }
 const meta = (id = 'match', mode: ReplayMeta['mode'] = 'demo', recordedAt = 1000): ReplayMeta => ({
-  id, recordedAt, mode, name: 'ATLAS-01', look: sanitizeLook(null), arena: 'harbor', opponent: 'basalt', difficulty: 'hard',
+  id, recordedAt, mode, name: 'ATLAS-01', look: sanitizeLook(null), arena: 'stadium', opponent: 'basalt', difficulty: 'hard',
 })
 
 interface Sample { time: number; round: number; health: [number, number]; frames: Record<FighterId, { position: number[]; shoulder: Quaternion }> }
@@ -183,7 +183,7 @@ describe('replay storage format', () => {
     stored.meta.look = { armor: 'gold' }
     stored.meta.arena = 'moon'
     const decoded = decodeReplay(JSON.stringify(stored), sanitizers)
-    expect(decoded?.meta).toMatchObject({ name: 'BXB', arena: 'foundry', look: { armor: 'titanium' } })
+    expect(decoded?.meta).toMatchObject({ name: 'BXB', arena: 'gym', look: { armor: 'titanium' } })
   })
 
   it('opens replays saved before opponents existed as VULCAN-07 on normal', () => {

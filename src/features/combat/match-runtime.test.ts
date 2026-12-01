@@ -76,17 +76,17 @@ function finishMatch(seconds = 170) {
 
 describe('career and replay bridge', () => {
   it('records a finished webcam match once, with the current identity, and saves its replay', () => {
-    useProfileStore.setState({ name: 'trovão', arena: 'harbor' })
+    useProfileStore.setState({ name: 'trovão', arena: 'stadium' })
     expect(runtime.start('webcam')).toBe(true)
     finishMatch()
     const { records } = useCareerStore.getState()
     expect(records).toHaveLength(1)
-    expect(records[0]).toMatchObject({ id: runtime.currentMatchId, name: 'TROVÃO', arena: 'harbor', winner: runtime.snapshot.winner })
+    expect(records[0]).toMatchObject({ id: runtime.currentMatchId, name: 'TROVÃO', arena: 'stadium', winner: runtime.snapshot.winner })
     advance(3)
     expect(useCareerStore.getState().records).toHaveLength(1)
     const { replays } = useReplayStore.getState()
     expect(replays).toHaveLength(1)
-    expect(replays[0]!.meta).toMatchObject({ id: runtime.currentMatchId, mode: 'webcam', name: 'TROVÃO', arena: 'harbor' })
+    expect(replays[0]!.meta).toMatchObject({ id: runtime.currentMatchId, mode: 'webcam', name: 'TROVÃO', arena: 'stadium' })
   })
 
   it('keeps demonstrations out of the career but available as replays', () => {

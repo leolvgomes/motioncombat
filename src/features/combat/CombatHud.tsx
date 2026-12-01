@@ -1,4 +1,4 @@
-import { Clock3, Zap } from 'lucide-react'
+import { Zap } from 'lucide-react'
 import type { CombatSnapshot } from '../../types/combat'
 import { useMatchStore } from '../../stores/match-store'
 import { attackLabel } from './announcements'
@@ -54,7 +54,7 @@ export function CombatHud({ snapshot, names, replay, rivalLabel, training }: {
   return <div className="combat-hud">
     <FighterHealth name={names.player} streak={snapshot.playerStreak} label={snapshot.mode === 'demo' ? 'UNIDADE 01 · IA' : 'SEU ROBÔ'} health={snapshot.playerHealth} wins={snapshot.playerWins} overdrive={meters ? snapshot.playerOverdrive : null} />
     {training ? <div className="combat-clock"><span>TREINO GUIADO</span><strong>LIVRE</strong><small>{snapshot.pauseReason ? 'PAUSADO' : 'SEM RELÓGIO'}</small></div>
-      : <div className="combat-clock"><span>MELHOR DE 3</span><strong><Clock3 size={15} aria-hidden="true" />{clock(snapshot.secondsLeft)}</strong><small>{snapshot.pauseReason && !replay ? 'PAUSADO' : `ROUND ${snapshot.round} / 3`}</small></div>}
+      : <div className="combat-clock"><span>MELHOR DE 3</span><strong>{clock(snapshot.secondsLeft)}</strong><small>{snapshot.pauseReason && !replay ? 'PAUSADO' : `ROUND ${snapshot.round} / 3`}</small></div>}
     <FighterHealth name={names.opponent} streak={snapshot.opponentStreak} label={rivalLabel} health={snapshot.opponentHealth} wins={snapshot.opponentWins} overdrive={meters ? snapshot.opponentOverdrive : null} opponent />
     {playerCharged && !opponentCue && <div className="combat-overdrive-hint" role="status">Sobrecarga pronta<span>Soque com as duas mãos ao mesmo tempo</span></div>}
     {opponentCue && <div className="combat-opponent-cue" role="status">{names.opponent} prepara {attackLabel(opponentCue.kind, opponentCue.side)}<span>Prepare a guarda ou esquive</span></div>}
