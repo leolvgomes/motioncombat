@@ -92,23 +92,6 @@ svg {
   border: 0;
 }
 
-.skip-link {
-  position: fixed;
-  top: 12px;
-  left: 90px;
-  z-index: 100;
-  transform: translateY(-150%);
-  padding: 12px 18px;
-  background: var(--orange);
-  color: #111;
-  font-weight: 700;
-  border-radius: 4px;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
 .fatal-error {
   max-width: 600px;
   margin: 15vh auto;

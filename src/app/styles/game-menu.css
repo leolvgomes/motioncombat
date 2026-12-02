@@ -1,0 +1,385 @@
+/* 0.11.3: the app as a game. A main menu, one screen at a time with a way back, and the webcam as a facecam in the fight HUD. */
+
+.game-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% -10%, #ff6a1a1f, transparent 55%),
+    linear-gradient(#0d0e0f, #0a0b0c);
+}
+
+/* ---------- Main menu ---------- */
+
+.main-menu {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 40px 16px 64px;
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 46px, #ff6a1a08 46px 48px),
+    radial-gradient(ellipse at 50% 40%, #2a2420 0, transparent 60%);
+}
+
+.main-menu::before {
+  content: 'STEEL SYNC';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) skewX(-10deg);
+  color: #ffffff05;
+  font-family: var(--display);
+  font-size: clamp(120px, 24vw, 380px);
+  font-weight: 700;
+  line-height: .8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.menu-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(460px, 100%);
+  text-align: center;
+}
+
+.menu-logo .brand-mark {
+  width: 52px;
+  height: 58px;
+}
+
+.menu-logo .brand-mark svg {
+  width: 44px;
+  height: 48px;
+}
+
+.menu-logo .brand-name {
+  font-size: 40px;
+  text-align: left;
+}
+
+.menu-title {
+  margin: 6px 0 0;
+  color: #f2f1ef;
+  font-family: var(--display);
+  font-size: clamp(40px, 5.5vw, 56px);
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+}
+
+.menu-title > span {
+  color: var(--orange);
+}
+
+.menu-pilot {
+  margin: 0 0 8px;
+  color: #8b9093;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.menu-pilot > strong {
+  color: var(--cyan);
+  font-weight: 400;
+}
+
+.menu-buttons {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+}
+
+.menu-button {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 20px;
+  border: 1px solid #3a3f42;
+  background: #16181acc;
+  color: #c9ced0;
+  text-align: left;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+  transition: transform .12s, border-color .12s, background .12s;
+}
+
+.menu-button > span {
+  display: grid;
+  gap: 2px;
+}
+
+.menu-button strong {
+  color: #f0eeec;
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.menu-button small {
+  color: #8e9396;
+  font-size: 12px;
+}
+
+.menu-button > svg {
+  flex-shrink: 0;
+  color: var(--orange);
+}
+
+.menu-button:hover,
+.menu-button:focus-visible {
+  border-color: var(--orange);
+  background: linear-gradient(90deg, #ff6a1a26, #16181acc);
+  transform: translateX(4px);
+}
+
+.menu-button.is-primary {
+  min-height: 78px;
+  border-color: #ff9566;
+  background: var(--orange);
+}
+
+.menu-button.is-primary strong {
+  color: #141414;
+  font-size: 46px;
+}
+
+.menu-button.is-primary small,
+.menu-button.is-primary > svg {
+  color: #2a1608;
+}
+
+.menu-button.is-primary:hover,
+.menu-button.is-primary:focus-visible {
+  background: var(--orange-soft);
+}
+
+.menu-button.is-settings {
+  min-height: 46px;
+}
+
+.menu-button.is-settings strong {
+  font-size: 22px;
+}
+
+.menu-button.is-settings > svg {
+  color: #9aa0a3;
+}
+
+.menu-gear {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #3a3e41;
+  background: #16181acc;
+  color: #c3c7c9;
+  transition: border-color .15s, color .15s;
+}
+
+.menu-gear:hover,
+.menu-gear:focus-visible {
+  border-color: var(--orange);
+  color: var(--orange-soft);
+}
+
+.main-menu > .menu-gear {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+}
+
+.menu-footer {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #757a7d;
+  font-size: 11px;
+  text-align: center;
+}
+
+.menu-footer > svg {
+  color: #85d5b1;
+}
+
+.menu-footer > span {
+  color: #55595c;
+  font-family: var(--mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-button { transition: none; }
+  .menu-button:hover, .menu-button:focus-visible { transform: none; }
+}
+
+/* ---------- Screen bar: the way back to the menu ---------- */
+
+.screen-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid #26292b;
+  background: #0d0e0fee;
+  backdrop-filter: blur(8px);
+}
+
+.screen-back {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid #3a3e41;
+  background: #16181a;
+  color: #d5d9db;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.screen-back:hover,
+.screen-back:focus-visible {
+  border-color: var(--orange);
+}
+
+.screen-back > svg {
+  color: var(--orange);
+}
+
+.screen-title {
+  margin: 0;
+  color: #f2f1ef;
+  font-family: var(--display);
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.screen-bar > .menu-gear {
+  justify-self: end;
+}
+
+.screen-content {
+  padding-bottom: 40px;
+}
+
+.game-shell.is-menu .screen-content {
+  padding: 0;
+}
+
+.game-shell.is-lab .getting-started {
+  margin: 0 0 24px;
+}
+
+/* ---------- Camera kept running but out of sight ---------- */
+
+/* Screens without a use for the webcam, and the fight corner while the camera is off. */
+.camera-panel.is-hidden {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* ---------- Facecam fitted into the fight HUD ---------- */
+
+.camera-panel.is-pip .camera-viewport::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 2;
+  height: 38%;
+  background: linear-gradient(transparent, #000000b3);
+  pointer-events: none;
+}
+
+.pip-tag {
+  position: absolute;
+  left: 10px;
+  bottom: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  color: #f2f1ef;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+}
+
+.pip-tag > .status-dot {
+  align-self: center;
+  background: #8a8f93;
+}
+
+.pip-tag.is-tracking > .status-dot {
+  background: #ff3b30;
+  box-shadow: 0 0 6px #ff3b30aa;
+}
+
+.pip-tag > small {
+  color: #b9bec1;
+  font-family: var(--mono);
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+}
+
+.pip-tag:not(.is-tracking) > small {
+  color: #ffc531;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 650px) {
+  .screen-bar {
+    padding: 10px 12px;
+  }
+
+  .screen-title {
+    font-size: 26px;
+  }
+
+  .screen-back {
+    padding: 0 12px 0 10px;
+    font-size: 18px;
+  }
+
+  .menu-button.is-primary strong {
+    font-size: 38px;
+  }
+
+  .pip-tag {
+    font-size: 15px;
+  }
+}

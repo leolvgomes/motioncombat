@@ -56,7 +56,7 @@ export function CareerPanel({ onWatch }: { onWatch: (replay: Replay) => void }) 
   ]
 
   return <section className="expansion-panel career-panel" aria-labelledby="career-title">
-    <header className="expansion-heading"><div><span className="panel-eyebrow"><Trophy size={13} aria-hidden="true" />CARREIRA · FASE 07</span><h2 id="career-title">Carreira e replays</h2><p>Só partidas com webcam contam. Tudo fica neste navegador, sem conta e sem envio de dados.</p></div></header>
+    <header className="expansion-heading"><div><span className="panel-eyebrow"><Trophy size={13} aria-hidden="true" />CARREIRA</span><h2 id="career-title">Carreira e replays</h2><p>Só partidas com webcam contam. Tudo fica neste navegador, sem conta e sem envio de dados.</p></div></header>
 
     <div className="career-section">
       <h3><Medal size={15} aria-hidden="true" />Estatísticas</h3>

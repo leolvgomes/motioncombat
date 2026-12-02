@@ -38,7 +38,7 @@ export function GaragePanel() {
   const { name, look, setName, setLook, restoreRobot } = useProfileStore()
   const shownName = useRobotName()
   return <section className="expansion-panel garage-panel" aria-labelledby="garage-title">
-    <header className="expansion-heading"><div><span className="panel-eyebrow"><Wrench size={13} aria-hidden="true" />PERSONALIZAÇÃO · FASE 07</span><h2 id="garage-title">Garagem</h2><p>Aparência e nome são só visuais. Alcance, dano e área de contato não mudam.</p></div>
+    <header className="expansion-heading"><div><span className="panel-eyebrow"><Wrench size={13} aria-hidden="true" />PERSONALIZAÇÃO</span><h2 id="garage-title">Garagem</h2><p>Aparência e nome são só visuais. Alcance, dano e área de contato não mudam.</p></div>
       <button className="combat-secondary-action" type="button" onClick={restoreRobot}><RotateCcw size={14} aria-hidden="true" />Restaurar robô</button></header>
     <div className="garage-grid">
       <div className="garage-preview">

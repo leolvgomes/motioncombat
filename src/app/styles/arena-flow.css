@@ -338,18 +338,21 @@ html.is-in-match body {
 
 .camera-panel.is-pip {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
+  right: 24px;
+  bottom: 24px;
   z-index: 110;
-  width: clamp(170px, 19vw, 300px);
-  border: 1px solid #ff6a1a77;
+  width: clamp(180px, 20vw, 320px);
+  border: 0;
   background: #000;
-  box-shadow: 0 14px 40px #000a;
+  box-shadow: 0 0 0 1px #ffffff1f, 0 18px 50px #000c;
+  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
 }
 
-.camera-panel.is-pip.is-hidden {
-  visibility: hidden;
-  pointer-events: none;
+.camera-panel.is-pip::before {
+  z-index: 3;
+  width: 60px;
+  height: 3px;
+  left: 14px;
 }
 
 .camera-panel.is-pip .panel-heading,
@@ -362,7 +365,8 @@ html.is-in-match body {
 .camera-panel.is-pip .stage-resolution,
 .camera-panel.is-pip .framing-guide,
 .camera-panel.is-pip .camera-offline,
-.camera-panel.is-pip .camera-loading {
+.camera-panel.is-pip .camera-loading,
+.camera-panel.is-pip .stage-label {
   display: none;
 }
 
@@ -373,28 +377,6 @@ html.is-in-match body {
 .robot-laboratory .camera-panel.is-pip .camera-viewport {
   height: auto;
   min-height: 0;
-}
-
-.camera-panel.is-pip .stage-label {
-  font-size: 8px;
-}
-
-/* ---------- Header gear and settings window ---------- */
-
-.header-settings {
-  display: inline-grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border: 1px solid #3a3e41;
-  background: #1a1c1e;
-  color: #c3c7c9;
-  transition: border-color .15s, color .15s;
-}
-
-.header-settings:hover {
-  border-color: var(--orange);
-  color: var(--orange-soft);
 }
 
 .settings-dialog {
@@ -588,6 +570,6 @@ html.is-in-match body {
   .camera-panel.is-pip {
     right: 12px;
     bottom: 12px;
-    width: 120px;
+    width: 128px;
   }
 }

@@ -1,8 +1,4 @@
-/* Phase 02: synchronized camera and robot workspace. */
 
-.robot-workspace {
-  max-width: 1640px;
-}
 
 .laboratory-grid.robot-laboratory {
   grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
@@ -401,10 +397,6 @@
   background: #4a352766;
   color: #eec1a8;
   font-size: 12px;
-}
-
-.phase-roadmap > .is-complete {
-  color: #757e7c;
 }
 
 @media (hover: hover) {

@@ -1,15 +1,6 @@
 /* Layout adaptations. Typography stays readable at every breakpoint. */
 
 @media (hover: hover) {
-  .rail-item:not(:disabled):hover {
-    color: #dde0e1;
-    background: #292c2e;
-  }
-
-  .rail-item.is-current:hover {
-    color: var(--orange);
-    background: #ff6a1a1c;
-  }
 
   .camera-primary:not(:disabled):hover, .primary-button:hover {
     background: #ff875a;
@@ -34,13 +25,8 @@
 }
 
 @media (min-width: 1600px) {
-  .main-content {
+  .screen-content {
     padding-top: 35px;
-  }
-
-  .workspace-intro {
-    margin-top: 30px;
-    margin-bottom: 34px;
   }
 
   .getting-started {
@@ -57,11 +43,8 @@
 }
 
 @media (max-width: 1250px) {
-  .global-header {
-    padding: 0 29px;
-  }
 
-  .main-content {
+  .screen-content {
     padding-left: 29px;
     padding-right: 29px;
   }
@@ -119,28 +102,9 @@
     width: 31px;
     height: 31px;
   }
-
-  .workspace-footer p > span {
-    display: none;
-  }
 }
 
 @media (max-width: 1100px) {
-  .header-product {
-    display: none;
-  }
-
-  .workspace-intro h1 {
-    font-size: 29px;
-  }
-
-  .workspace-intro p {
-    max-width: 400px;
-  }
-
-  .phase-chip {
-    padding: 10px 12px;
-  }
 
   .camera-toggles {
     width: 100%;
@@ -186,51 +150,14 @@
 }
 
 @media (max-width: 900px) {
-  .icon-rail {
-    width: 60px;
-  }
 
-  .workspace {
-    margin-left: 60px;
-  }
-
-  .global-header {
-    height: 72px;
-    padding: 0 24px;
-  }
-
-  .brand-compact {
-    height: 71px;
-  }
-
-  .rail-navigation {
-    padding-top: 27px;
-  }
-
-  .rail-item.is-current:before {
-    left: -10px;
-  }
-
-  .main-content {
+  .screen-content {
     padding: 25px 24px 0;
   }
 
   .laboratory-grid {
     grid-template-columns: minmax(0,1fr) 260px;
     gap: 14px;
-  }
-
-  .workspace-intro {
-    margin: 24px 0;
-  }
-
-  .workspace-intro h1 {
-    font-size: 26px;
-    letter-spacing: -1px;
-  }
-
-  .phase-chip {
-    display: none;
   }
 
   .camera-offline p {
@@ -360,41 +287,11 @@
   .guide-duration {
     display: none;
   }
-
-  .workspace-footer {
-    flex-wrap: wrap;
-    row-gap: 14px;
-  }
 }
 
 @media (max-width: 600px) {
   .camera-stage:not(.is-running) .camera-viewport {
     aspect-ratio: 4 / 3 !important;
-  }
-
-  .icon-rail {
-    display: none;
-  }
-
-  .workspace {
-    margin-left: 0;
-  }
-
-  .global-header {
-    height: 71px;
-    padding: 0 20px;
-  }
-
-  .global-header .brand-mark {
-    width: 25px;
-  }
-
-  .global-header .brand-mark svg {
-    width: 24px;
-  }
-
-  .global-header .brand {
-    gap: 8px;
   }
 
   .brand-name {
@@ -406,37 +303,8 @@
     letter-spacing: 2.5px;
   }
 
-  .environment-status {
-    gap: 6px;
-  }
-
-  .environment-status > svg, .environment-status > span:last-child, .environment-separator {
-    display: none;
-  }
-
-  .main-content {
+  .screen-content {
     padding: 23px 20px 0;
-  }
-
-  .breadcrumbs {
-    gap: 10px;
-  }
-
-  .workspace-intro {
-    margin: 23px 0 24px;
-  }
-
-  .workspace-intro h1 {
-    font-size: 28px;
-    max-width: 350px;
-    line-height: 1.16;
-    letter-spacing: -1.1px;
-    margin-top: 11px;
-  }
-
-  .workspace-intro p {
-    max-width: 300px;
-    line-height: 1.7;
   }
 
   .section-eyebrow {
@@ -627,40 +495,6 @@
 
   .lighting-symbol {
     line-height: 1.4;
-  }
-
-  .workspace-footer {
-    margin-top: 24px;
-    padding: 20px 0;
-    gap: 17px;
-    align-items: flex-start;
-  }
-
-  .workspace-footer p {
-    align-items: flex-start;
-    max-width: 320px;
-    gap: 5px;
-  }
-
-  .workspace-footer p > svg {
-    margin-top: 0;
-  }
-
-  .workspace-footer p > span {
-    display: block;
-    flex-basis: 100%;
-    padding-left: 19px;
-    margin-left: 0;
-  }
-
-  .phase-roadmap {
-    width: 100%;
-    gap: 12px;
-    padding-left: 18px;
-  }
-
-  .skip-link {
-    left: 15px;
   }
 
   .offline-icon {

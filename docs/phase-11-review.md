@@ -1,6 +1,6 @@
 # Entrega para revisão — fase 11
 
-Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1 e 0.11.2). Versão: 0.11.2. Escopo: identidade visual e câmera, a partir da pasta de referências no Pinterest (HUDs técnicos, telas de seleção, faixas de luta e ringues). O online passa a ser a fase 12.
+Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1, 0.11.2 e 0.11.3). Versão: 0.11.3. Escopo: identidade visual e câmera, a partir da pasta de referências no Pinterest (HUDs técnicos, telas de seleção, faixas de luta e ringues). O online passa a ser a fase 12.
 
 ## O que entrou
 
@@ -66,14 +66,28 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1 e 0.11.2). Versão: 0.11.2. 
   - Voltar à preparação sai da tela cheia do navegador.
 - **Engrenagem de configurações:** uma janela com som e volume, efeitos, qualidade 3D e FPS, webcam (esqueleto, espelho, resolução) e atalhos. Ela fica no topo da página, na barra lateral e sobre a luta. Abrir durante a luta pausa o combate.
 
+### 0.11.3: cara de jogo
+- **Menu de jogo** no lugar do layout de site:
+  - a página abre num menu com Jogar (botão grande), Garagem, Carreira, Laboratório e Configurações;
+  - cada tela tem só uma barra com **Menu** (voltar), o título e a engrenagem;
+  - saíram a barra lateral de ícones, o cabeçalho, as abas, o bloco de título, o selo de fase e o rodapé de fases, e o CSS deles foi apagado.
+- **Durante a luta** não há navegação: a barra some e só o ringue fica na tela.
+- **Webcam só onde faz sentido:** no Laboratório, no cartão da preparação e no canto da luta. Na Garagem, na Carreira e no menu ela continua ligada, se estiver, mas fora da tela.
+- **Guia "Pronto para sincronizar?":** no topo do Laboratório e no fim da preparação da luta. Saiu da Garagem e da Carreira.
+- **Webcam encaixada no HUD**, como a câmera de uma live:
+  - cantos cortados e o traço laranja dos painéis do HUD;
+  - sombra escura embaixo e a marca **VOCÊ** com **AO VIVO** (ponto vermelho) ou **FORA DO QUADRO** (amarelo).
+- O título da aba virou "STEEL SYNC — Motion Combat", e Garagem e Carreira perderam o selo "FASE 07".
+
 ## Verificações executadas
 
 | Verificação | Resultado |
 | --- | --- |
-| `npm test` | **579 testes aprovados** na 0.11.2 (578 na 0.11.1, mais a regra de quando a luta ocupa a janela) |
+| `npm test` | **579 testes aprovados** na 0.11.2 e na 0.11.3 (578 na 0.11.1, mais a regra de quando a luta ocupa a janela) |
 | TypeScript estrito e `npm run build` | Aprovados |
 | Chrome, build de produção | Os três cenários nas duas câmeras; demonstrações com contagem, "LUTE!", aviso de golpe e rótulo de impacto; garagem e laboratório com a nova identidade; largura de 390 px sem rolagem lateral |
 | FPS da arena (Intel UHD, sem webcam) | Leve: 67 a 72 (academia e galpão) e 54 a 64 (arena principal). Equilibrada: 61 a 69, 53 a 60 e 51 a 58, respectivamente. |
+| Chrome na 0.11.3 (1536 px) | Menu, idas e voltas para as quatro telas, Garagem e Carreira sem câmera e sem guia, guia no topo do Laboratório, preparação, demonstração com a webcam simulada no canto e Sair da luta |
 | Chrome na 0.11.2 (1536 px) | Preparação, engrenagem (pausa a luta), demonstração em janela inteira até o resultado, replay e Voltar à preparação |
 | FPS na 0.11.1 (academia, demonstração) | Leve: 70 a 72. Equilibrada: 51 a 71 (a 0.11.0 deu 57 a 74 na mesma sessão). Equilibrada com brilho: 32 a 57. |
 
@@ -109,4 +123,4 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1 e 0.11.2). Versão: 0.11.2. 
 - Os golpes, o tamanho dos robôs e o motor de combate não mudaram.
 - Duas dependências novas, só de fontes: `@fontsource/teko` e `@fontsource/chakra-petch`. Elas são empacotadas no build, sem acesso ao Google Fonts.
 
-Commits sugeridos: `feat: add third-person camera, boxing ring sceneries and visual identity` (0.11.0) `feat(arena): attach third-person camera to the player's head and add cinematic knockout` (0.11.1) e `feat(ui): add fight setup screen, full-window fight with webcam corner and settings dialog` (0.11.2).
+Commits sugeridos: `feat: add third-person camera, boxing ring sceneries and visual identity` (0.11.0) `feat(arena): attach third-person camera to the player's head and add cinematic knockout` (0.11.1) `feat(ui): add fight setup screen, full-window fight with webcam corner and settings dialog` (0.11.2) e `feat(ui): turn the app into a game menu with a facecam in the fight HUD` (0.11.3).

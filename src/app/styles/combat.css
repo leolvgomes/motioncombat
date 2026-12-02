@@ -1,45 +1,4 @@
-/* Phase 05: arena navigation, DOM combat HUD and match controls. */
 
-.workspace-view-tabs {
-  display: flex;
-  gap: 7px;
-  margin: 0 0 22px;
-  border-bottom: 1px solid #343739;
-}
-
-.workspace-view-tabs > button {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 48px;
-  padding: 12px 18px;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: #919598;
-  font-size: 19px;
-  font-family: var(--display);
-  font-weight: 500;
-  letter-spacing: .6px;
-  text-transform: uppercase;
-}
-
-.workspace-view-tabs > button > span {
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1px;
-  color: #62696d;
-}
-
-.workspace-view-tabs > button[aria-selected='true'] {
-  border-bottom-color: var(--orange);
-  color: #e8d9cf;
-  background: linear-gradient(0deg, #ff6a1a0a, transparent);
-}
-
-.workspace-view-tabs > button[aria-selected='true'] > svg {
-  color: var(--orange);
-}
 
 .combat-panel {
   grid-column: 1 / -1;
@@ -752,10 +711,6 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .workspace-view-tabs > button:hover {
-    color: #cdd2d4;
-    background: #31353844;
-  }
 
   .combat-primary-action:not(:disabled):hover {
     background: #ff895b;
@@ -796,17 +751,6 @@
 }
 
 @media (max-width: 650px) {
-  .workspace-view-tabs > button {
-    flex: 1 1 0;
-    justify-content: center;
-    padding-left: 9px;
-    padding-right: 9px;
-    font-size: 12px;
-  }
-
-  .workspace-view-tabs > button > span {
-    display: none;
-  }
 
   .combat-panel-heading {
     padding: 17px;

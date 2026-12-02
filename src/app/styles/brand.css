@@ -3,8 +3,8 @@
  * chamfered panels and fighting-game banners. Loaded last, it styles shared surfaces only.
  */
 
-.app-shell h1,
-.app-shell h2 {
+.game-shell h1,
+.game-shell h2 {
   font-family: var(--display);
   font-weight: 600;
   letter-spacing: .5px;
@@ -12,7 +12,7 @@
   line-height: 1;
 }
 
-.app-shell h2 {
+.game-shell h2 {
   font-size: 25px;
 }
 
@@ -161,7 +161,6 @@
   .combat-fighter-heading > div > strong { font-size: 26px; }
   .combat-clock > strong { font-size: 34px; }
   .combat-countdown > strong { font-size: 120px; }
-  .workspace-intro h1 { font-size: 42px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

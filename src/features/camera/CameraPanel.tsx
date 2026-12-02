@@ -19,10 +19,11 @@ function elapsedTime(seconds: number): string {
 
 /**
  * `full`: the laboratory camera with every control. `setup`: a compact card that also guides the
- * calibration before a fight. `pip`: a small window in the corner of the fight, only the image.
- * The same video element serves all three, so switching never restarts the camera.
+ * calibration before a fight. `pip`: a facecam fitted into the corner of the fight's HUD.
+ * `hidden`: screens with no use for the camera. The same video element serves all four, so
+ * switching never restarts the camera.
  */
-export type CameraVariant = 'full' | 'setup' | 'pip'
+export type CameraVariant = 'full' | 'setup' | 'pip' | 'hidden'
 
 export function CameraPanel({ variant = 'full' }: { variant?: CameraVariant }) {
   const panelRef = useRef<HTMLElement>(null)
@@ -71,7 +72,7 @@ export function CameraPanel({ variant = 'full' }: { variant?: CameraVariant }) {
   const full = variant === 'full'
   const pip = variant === 'pip'
 
-  return <section className={`camera-panel is-${variant} ${pip && !running ? 'is-hidden' : ''}`} ref={panelRef} aria-labelledby="camera-title">
+  return <section className={`camera-panel is-${variant} ${pip && !running ? 'is-hidden' : ''}`} ref={panelRef} aria-labelledby="camera-title" aria-hidden={variant === 'hidden' || undefined}>
     <div className="panel-heading">
       <div>
         <span className="panel-eyebrow"><Camera size={13} aria-hidden="true" />{full ? 'CAPTURA DE MOVIMENTO' : 'VOCÊ'}</span>
@@ -84,6 +85,7 @@ export function CameraPanel({ variant = 'full' }: { variant?: CameraVariant }) {
       <div className="camera-viewport" style={{ aspectRatio: running ? `${videoSize.width} / ${videoSize.height}` : '16 / 9' }}>
         <video ref={videoRef} className={`camera-video ${mirrored ? 'is-mirrored' : ''}`} muted playsInline aria-label="Imagem ao vivo da sua webcam" style={{ visibility: running ? 'visible' : 'hidden' }} />
         <canvas ref={canvasRef} className={`pose-overlay ${mirrored ? 'is-mirrored' : ''}`} aria-hidden="true" />
+        {pip && <span className={`pip-tag ${tracking ? 'is-tracking' : ''}`}><span className="status-dot" />VOCÊ<small>{tracking ? 'AO VIVO' : 'FORA DO QUADRO'}</small></span>}
         {!running && <div className="stage-grid" aria-hidden="true" />}
         <div className="stage-corner tl" aria-hidden="true" /><div className="stage-corner tr" aria-hidden="true" />
         <div className="stage-corner bl" aria-hidden="true" /><div className="stage-corner br" aria-hidden="true" />

@@ -51,10 +51,6 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.combat-workspace-grid.is-single > .camera-panel {
-  max-width: 640px;
-}
-
 /* Combos and streaks */
 
 .combat-streak {
@@ -494,13 +490,6 @@
 }
 
 @media (max-width: 650px) {
-  .workspace-view-tabs {
-    flex-wrap: wrap;
-  }
-
-  .workspace-view-tabs > button {
-    flex: 1 1 40%;
-  }
 
   .expansion-heading,
   .career-section,
