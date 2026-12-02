@@ -1,73 +1,69 @@
-export const ARENA_CAMERA_TARGET = [0, 1.15, 0.6] as const
-export const ARENA_CAMERA_FOV = 38
+export const CHASE_CAMERA_FOV = 55
+/** Head height of a standing robot, used before the first frame and by the tests. */
+export const CHASE_HEAD_Y = 2.26
 
-/** `chase` follows the player's robot from behind; `broadcast` is the fixed side view of earlier phases. */
-export type CameraView = 'chase' | 'broadcast'
-export const CAMERA_VIEWS: readonly CameraView[] = ['chase', 'broadcast']
-
-/** Fixed oblique direction; only the viewing distance changes with canvas aspect. */
-export function getArenaCameraPosition(aspect: number): readonly [number, number, number] {
-  const safeAspect = safe(aspect)
-  const direction = [-7.4, 3.7, 5.1] as const
-  const length = Math.hypot(...direction)
-  const back = direction.map((value) => value / length)
-  const horizontal = Math.hypot(back[0], back[2])
-  const right = [back[2] / horizontal, 0, -back[0] / horizontal] as const
-  const up = [back[1] * right[2], back[2] * right[0] - back[0] * right[2], -back[1] * right[0]] as const
-  const tangent = Math.tan(ARENA_CAMERA_FOV * Math.PI / 360)
-  let distance = length
-
-  // Both fighter roots and their full articulated punch/victory envelope.
-  for (const x of [-1.75, 1.75]) {
-    for (const y of [-0.3, 3.2]) {
-      for (const z of [-2.05, 3.25]) {
-        const relativeY = y - ARENA_CAMERA_TARGET[1]
-        const relativeZ = z - ARENA_CAMERA_TARGET[2]
-        const viewX = x * right[0] + relativeY * right[1] + relativeZ * right[2]
-        const viewY = x * up[0] + relativeY * up[1] + relativeZ * up[2]
-        const depth = x * back[0] + relativeY * back[1] + relativeZ * back[2]
-        distance = Math.max(distance, depth + Math.max(
-          Math.abs(viewX) / (tangent * safeAspect * 0.9),
-          Math.abs(viewY) / (tangent * 0.9),
-          0.1,
-        ))
-      }
-    }
-  }
-  return [back[0] * distance, ARENA_CAMERA_TARGET[1] + back[1] * distance, ARENA_CAMERA_TARGET[2] + back[2] * distance]
-}
-
-function safe(aspect: number): number {
-  return Number.isFinite(aspect) && aspect > 0 ? Math.max(aspect, Number.EPSILON) : 16 / 9
-}
-
-export const CHASE_CAMERA_FOV = 46
-/** Behind the player, above its head and over its right shoulder, so the opponent stays in sight. */
-const CHASE = Object.freeze({ back: 2.8, height: 3.7, shoulder: 1.8, lookY: 1.3, lookAt: 0.7, aimRight: 0.35 })
+/**
+ * Close over-the-shoulder view, measured from the player's head: above it, a little behind and to the
+ * right, so the opponent's head and chest stay clear of the player's head, shoulder plates and guard.
+ */
+const CHASE = Object.freeze({ back: 1.6, rise: 1.15, shoulder: 1.55, lookAt: 0.6, aimRight: 0, drop: 0.6, narrowBack: 3, narrowRise: 0.8 })
+/** The pivot follows the head, within limits, so a fall or a tracking glitch never drags the camera through the floor. */
+const PIVOT = Object.freeze({ minY: 1.5, maxY: 2.6, maxLean: 0.5 })
 
 export interface ChaseFrame {
   readonly position: readonly [number, number, number]
   readonly target: readonly [number, number, number]
 }
 
+function finite(value: number, fallback: number): number { return Number.isFinite(value) ? value : fallback }
+
+/** The point the camera hangs from: the player's head, kept above the ring and within reach of the robot's root. */
+export function chasePivot(root: readonly [number, number], head: readonly [number, number, number]): [number, number, number] {
+  const rootX = finite(root[0], 0)
+  const rootZ = finite(root[1], 0)
+  let leanX = finite(head[0], rootX) - rootX
+  let leanZ = finite(head[2], rootZ) - rootZ
+  const lean = Math.hypot(leanX, leanZ)
+  if (lean > PIVOT.maxLean) { leanX *= PIVOT.maxLean / lean; leanZ *= PIVOT.maxLean / lean }
+  return [rootX + leanX, Math.max(PIVOT.minY, Math.min(PIVOT.maxY, finite(head[1], CHASE_HEAD_Y))), rootZ + leanZ]
+}
+
 /**
- * Third-person view for the given fighter roots (x, z on the floor). On a canvas narrower than 4:3 the
- * camera backs away along the same line, so the opponent's reach stays inside the frame.
+ * Third-person view hung from `pivot` (the player's head) and turned toward the opponent's root (x, z),
+ * so the camera moves, ducks and swings with the robot. On a canvas narrower than 4:3 it backs away
+ * along the same line, keeping the opponent's reach inside the frame.
  */
-export function getChaseCamera(player: readonly [number, number], opponent: readonly [number, number], aspect: number): ChaseFrame {
-  let forwardX = opponent[0] - player[0]
-  let forwardZ = opponent[1] - player[1]
+export function getChaseCamera(pivot: readonly [number, number, number], opponent: readonly [number, number], aspect: number): ChaseFrame {
+  const [x, y, z] = pivot
+  let forwardX = opponent[0] - x
+  let forwardZ = opponent[1] - z
   const length = Math.hypot(forwardX, forwardZ)
-  if (!Number.isFinite(length) || length < 1e-6) { forwardX = 0; forwardZ = 1 } else { forwardX /= length; forwardZ /= length }
+  const valid = Number.isFinite(length) && length > 1e-6
+  if (valid) { forwardX /= length; forwardZ /= length } else { forwardX = 0; forwardZ = 1 }
   // Screen right when looking along the forward direction.
   const rightX = -forwardZ
   const rightZ = forwardX
-  const narrow = Math.max(0, 4 / 3 - safe(aspect))
-  const back = CHASE.back + narrow * 2.2
-  const height = CHASE.height + narrow * 0.9
-  const reach = Number.isFinite(length) ? length : 0
+  const safeAspect = Number.isFinite(aspect) && aspect > 0 ? aspect : 16 / 9
+  const narrow = Math.max(0, 4 / 3 - safeAspect)
+  const back = CHASE.back + narrow * CHASE.narrowBack
+  const reach = valid ? length * CHASE.lookAt : 0
   return {
-    position: [player[0] - forwardX * back + rightX * CHASE.shoulder, height, player[1] - forwardZ * back + rightZ * CHASE.shoulder],
-    target: [player[0] + forwardX * reach * CHASE.lookAt + rightX * CHASE.aimRight, CHASE.lookY, player[1] + forwardZ * reach * CHASE.lookAt + rightZ * CHASE.aimRight],
+    position: [x - forwardX * back + rightX * CHASE.shoulder, y + CHASE.rise + narrow * CHASE.narrowRise, z - forwardZ * back + rightZ * CHASE.shoulder],
+    target: [x + forwardX * reach + rightX * CHASE.aimRight, y - CHASE.drop, z + forwardZ * reach + rightZ * CHASE.aimRight],
   }
+}
+
+/** Distance from the fallen robot during the knockout shot. */
+const KNOCKOUT_ORBIT = 3.4
+
+/**
+ * Knockout shot: a low camera that swings around the fallen robot. `sweep` (0–1) is the cinematic's
+ * progress; `from` is where the chase camera was, so the orbit starts on the player's side of the ring.
+ */
+export function getKnockoutCamera(focus: readonly [number, number, number], from: readonly [number, number, number], sweep: number): readonly [number, number, number] {
+  const [x, y, z] = focus
+  const start = Math.atan2(finite(from[0] - x, 0), finite(from[2] - z, -1))
+  // Begins already off the player's line of sight, then keeps turning toward the right.
+  const angle = start + 0.75 + 0.5 * Math.max(0, Math.min(1, finite(sweep, 0)))
+  return [x + Math.sin(angle) * KNOCKOUT_ORBIT, y + 0.8, z + Math.cos(angle) * KNOCKOUT_ORBIT]
 }

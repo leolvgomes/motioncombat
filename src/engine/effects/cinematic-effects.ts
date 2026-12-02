@@ -37,14 +37,14 @@ export function fallAmount(elapsed: number): number {
 }
 
 /**
- * The final blow: the scene slows down while the camera closes in on the fallen robot, then everything
+ * The final blow: the scene slows down while the camera swings low around the fallen robot, then everything
  * returns to normal. Timeline in real seconds, independent of the slowed simulation.
  */
 export class KnockoutCinematic {
   static readonly SLOW_SCALE = 0.25
-  static readonly HOLD = 1.1
+  static readonly HOLD = 1.6
   static readonly RECOVER = 0.5
-  static readonly RELEASE = 0.9
+  static readonly RELEASE = 1
   readonly focus = { x: 0, y: 0, z: 0 }
   private time = Infinity
 
@@ -67,6 +67,11 @@ export class KnockoutCinematic {
     if (this.time < HOLD) return SLOW_SCALE
     if (this.time < HOLD + RECOVER) return SLOW_SCALE + (1 - SLOW_SCALE) * (this.time - HOLD) / RECOVER
     return 1
+  }
+
+  /** Progress through the whole cinematic, 0–1, for a camera that keeps moving while it plays. */
+  get sweep(): number {
+    return this.active ? clamp01(this.time / (KnockoutCinematic.HOLD + KnockoutCinematic.RELEASE)) : 0
   }
 
   /** How far the camera moves toward the focus, 0–1, eased in and out. */

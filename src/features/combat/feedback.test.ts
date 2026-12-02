@@ -71,12 +71,11 @@ describe('feedback settings', () => {
     expect(parseFeedbackSettings('not json')).toEqual(DEFAULT_FEEDBACK)
     expect(parseFeedbackSettings('[1,2]')).toEqual(DEFAULT_FEEDBACK)
     expect(parseFeedbackSettings(JSON.stringify({ soundEnabled: false, volume: 3, effectsEnabled: 'no', shakeEnabled: false })))
-      .toEqual({ soundEnabled: false, volume: 1, effectsEnabled: true, shakeEnabled: false, cinematicEnabled: true, bloomEnabled: false, cameraView: 'chase' })
+      .toEqual({ soundEnabled: false, volume: 1, effectsEnabled: true, shakeEnabled: false, cinematicEnabled: true, bloomEnabled: false })
     // Settings saved before phase 9 keep the new effects at their defaults.
     expect(parseFeedbackSettings(JSON.stringify({ cinematicEnabled: false, bloomEnabled: 1 }))).toMatchObject({ cinematicEnabled: false, bloomEnabled: false })
-    // Settings saved before phase 11 open in the new third-person view.
-    expect(parseFeedbackSettings(JSON.stringify({ cameraView: 'drone' })).cameraView).toBe('chase')
-    expect(parseFeedbackSettings(JSON.stringify({ cameraView: 'broadcast' })).cameraView).toBe('broadcast')
+    // The camera choice from phase 11 is gone: the arena is always in third person.
+    expect(parseFeedbackSettings(JSON.stringify({ cameraView: 'broadcast' }))).toEqual(DEFAULT_FEEDBACK)
     expect(parseFeedbackSettings(JSON.stringify({ volume: 'loud' })).volume).toBe(DEFAULT_FEEDBACK.volume)
   })
 

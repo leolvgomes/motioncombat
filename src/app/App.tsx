@@ -78,7 +78,7 @@ function Laboratory() {
       <div className="workspace">
         <header className="global-header">
           <Brand />
-          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.11.0</span></div>
+          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.11.1</span></div>
           <div className="environment-status"><span className="environment-dot" /><span>SESSÃO LOCAL</span><span className="environment-separator" /><Monitor size={13} /><span>NO NAVEGADOR</span></div>
         </header>
 

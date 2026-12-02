@@ -45,11 +45,15 @@ describe('KnockoutCinematic', () => {
     for (let frame = 0; frame < 30; frame++) cinematic.step(1 / 60)
     expect(cinematic.closeUp).toBe(1)
     let previous = cinematic.timeScale
+    let sweep = cinematic.sweep
+    expect(sweep).toBeGreaterThan(0)
     for (let frame = 0; frame < 200; frame++) {
       cinematic.step(1 / 60)
       expect(cinematic.timeScale).toBeGreaterThanOrEqual(previous)
       previous = cinematic.timeScale
+      if (cinematic.active) { expect(cinematic.sweep).toBeGreaterThanOrEqual(sweep); sweep = cinematic.sweep }
     }
+    expect(cinematic.sweep).toBe(0)
     expect(cinematic.active).toBe(false)
     expect(cinematic.timeScale).toBe(1)
     expect(cinematic.closeUp).toBe(0)

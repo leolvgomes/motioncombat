@@ -129,21 +129,39 @@ export class ImpactPulses {
   clear(): void { for (const pulse of this.pulses as Pulse[]) pulse.active = false }
 }
 
-/** Trauma-based shake: amplitude grows with trauma², decays linearly, uses smooth deterministic waves. */
+/**
+ * Trauma-based shake: amplitude grows with trauma², decays linearly, uses smooth deterministic waves.
+ * Strong blows also kick the camera along its line of sight (a damped spring) and roll it slightly.
+ */
 export class CameraShake {
   trauma = 0
+  /** Metres along the camera's forward axis; positive lunges toward the opponent. */
+  push = 0
+  private pushVelocity = 0
   private time = 0
 
-  constructor(private readonly maxOffset = 0.09, private readonly decayPerSecond = 1.8) {}
+  constructor(private readonly maxOffset = 0.1, private readonly decayPerSecond = 1.8, private readonly maxRoll = 0.04) {}
 
   add(amount: number): void {
     if (Number.isFinite(amount) && amount > 0) this.trauma = Math.min(1, this.trauma + amount)
+  }
+
+  /** Impulse along the line of sight, -1 to 1: positive follows a landed punch, negative recoils from one taken. */
+  kick(amount: number): void {
+    if (Number.isFinite(amount)) this.pushVelocity += Math.max(-1, Math.min(1, amount)) * 3.5
   }
 
   step(elapsed: number): void {
     const dt = Number.isFinite(elapsed) ? Math.max(0, Math.min(elapsed, 0.1)) : 0
     this.time += dt
     this.trauma = Math.max(0, this.trauma - this.decayPerSecond * dt)
+    // Small fixed substeps keep the stiff, slightly bouncy spring stable at any frame rate.
+    for (let left = dt; left > 0; left -= 1 / 240) {
+      const h = Math.min(left, 1 / 240)
+      this.pushVelocity += (-180 * this.push - 18 * this.pushVelocity) * h
+      this.push += this.pushVelocity * h
+    }
+    if (Math.abs(this.push) < 1e-4 && Math.abs(this.pushVelocity) < 1e-3) { this.push = 0; this.pushVelocity = 0 }
   }
 
   offset(out: { x: number; y: number; z: number }): typeof out {
@@ -156,7 +174,12 @@ export class CameraShake {
     return out
   }
 
-  clear(): void { this.trauma = 0 }
+  /** Camera roll in radians, following the same trauma curve. */
+  get roll(): number {
+    return this.trauma * this.trauma * this.maxRoll * (Math.sin(this.time * 37.3 + 0.8) * 0.8 + Math.sin(this.time * 71.9) * 0.2)
+  }
+
+  clear(): void { this.trauma = 0; this.push = 0; this.pushVelocity = 0 }
 }
 
 export interface ImpactFeedback {

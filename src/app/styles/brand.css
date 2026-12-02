@@ -120,6 +120,13 @@
   animation: fight-call .9s cubic-bezier(.2, .9, .3, 1.2) both;
 }
 
+/* The knockout call stays up through the slow motion, lower so the fallen robot stays in view. */
+.combat-fight-call.is-knockout {
+  top: 80%;
+  font-size: clamp(56px, 8vw, 116px);
+  animation-duration: 2.3s;
+}
+
 @keyframes fight-call {
   0% { opacity: 0; transform: translate(-50%, -50%) skewX(-10deg) scale(1.6); }
   25% { opacity: 1; transform: translate(-50%, -50%) skewX(-10deg) scale(1); }

@@ -7,6 +7,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
+import { COMBAT_RULES } from '../../engine/combat/config'
 import { KnockoutCinematic, SmokePuffs, SpecialFlash, damageLevel, fallAmount, lightFlicker, smokeRate } from '../../engine/effects/cinematic-effects'
 import { CameraShake, ImpactParticles, ImpactPulses, impactFeedback } from '../../engine/effects/impact-effects'
 import { RIG_JOINTS } from '../../engine/motion/rig-controller'
@@ -25,7 +26,8 @@ import type { RobotRig } from '../robot/RobotModel'
 import { createArenaResources, PULSE_CAPACITY, TEAM_COLOR } from './arena-resources'
 import type { ArenaResources } from './arena-resources'
 import { BACKDROPS, FLOOR_Y, Ring } from './ArenaScenery'
-import { ARENA_CAMERA_FOV, ARENA_CAMERA_TARGET, CHASE_CAMERA_FOV, getArenaCameraPosition, getChaseCamera } from './arena-camera'
+import { CHASE_CAMERA_FOV, CHASE_HEAD_Y, chasePivot, getChaseCamera, getKnockoutCamera } from './arena-camera'
+import { createGradePass } from './grade-pass'
 
 const IMPACT_COLOR = new Color('#fff0c5')
 const FIGHTER_IDS = ['player', 'opponent'] as const
@@ -53,10 +55,13 @@ function createArenaFeedback() {
   const knockout = new KnockoutCinematic()
   const flash = new SpecialFlash()
   const flashPoint = new Vector3()
+  /** World position of the player's head, where the third-person camera hangs from. */
+  const playerHead = new Vector3(0, CHASE_HEAD_Y, COMBAT_RULES.playerStartZ)
   return {
-    particles, pulses, shake, smoke, knockout, flash, flashPoint,
+    particles, pulses, shake, smoke, knockout, flash, flashPoint, playerHead,
     /** Clock multiplier for this frame; below 1 during the knockout slow motion. */
     timeScale: 1,
+    reducedMotion: false,
     clear() { particles.clear(); pulses.clear(); shake.clear(); smoke.clear(); knockout.clear(); flash.clear(); this.timeScale = 1 },
   }
 }
@@ -112,7 +117,7 @@ function ArenaFighters({ resources, feedback }: { resources: ArenaResources; fee
 
   useEffect(() => {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)')
-    const update = () => { reducedMotion.current = preference.matches }
+    const update = () => { reducedMotion.current = preference.matches; feedback.reducedMotion = preference.matches }
     const resetTiming = () => { timer.current = { elapsed: 0, frames: 0, primed: false } }
     update()
     preference.addEventListener('change', update)
@@ -121,7 +126,7 @@ function ArenaFighters({ resources, feedback }: { resources: ArenaResources; fee
       preference.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', resetTiming)
     }
-  }, [])
+  }, [feedback])
 
   useFrame((_state, elapsed) => {
     if (!player.current || !opponent.current || !playerMarker.current || !opponentMarker.current || document.visibilityState === 'hidden') return
@@ -156,6 +161,7 @@ function ArenaFighters({ resources, feedback }: { resources: ArenaResources; fee
       state.knockedOut = decided && health <= 0 ? state.knockedOut + (frozen ? 0 : dt) : 0
       const fall = state.knockedOut > 0 ? reducedMotion.current ? 1 : fallAmount(state.knockedOut) : 0
       applyFighter(model, frame, marker, resources.materials[id === 'player' ? 'playerMarker' : 'opponentMarker'], id, leg.swing, reducedMotion.current, fall)
+      if (id === 'player') model.head.getWorldPosition(feedback.playerHead)
       const level = damageLevel(health)
       // The special's glow rises fast while it is thrown and fades after it.
       const glowTarget = frame.special && frame.action === 'attacking' ? 1 : 0
@@ -224,11 +230,15 @@ function ArenaEffects({ resources, feedback }: { resources: ArenaResources; feed
       feedback.pulses.spawn(response.burst, x, y, z)
       if (event.impact.special) { feedback.flash.trigger(); feedback.flashPoint.set(x, y, z) }
     }
-    if (settings.shakeEnabled && !reduced) feedback.shake.add(response.shake)
+    if (settings.shakeEnabled && !reduced) {
+      feedback.shake.add(response.shake)
+      // The camera rides behind the player: it lunges with a landed punch and recoils from one taken.
+      feedback.shake.kick(response.direction * response.shake * (event.impact.attacker === 'player' ? 0.6 : 1))
+    }
     const landed = event.impact.result === 'hit' || event.impact.result === 'blocked'
     if (landed && event.defenderHealth <= 0 && settings.cinematicEnabled && !reduced) {
       const [fx, , fz] = matchRuntime.fighters[event.impact.attacker === 'player' ? 'opponent' : 'player'].position
-      feedback.knockout.trigger(fx, 1.1, fz)
+      feedback.knockout.trigger(fx, 0.9, fz)
     }
   }), [feedback])
 
@@ -313,34 +323,46 @@ function ArenaWorld({ light }: { light: boolean }) {
   const bloom = useSettingsStore((state) => state.bloomEnabled)
   return <>
     <ArenaScene key={arena} light={light} feedback={feedback} arena={arena} />
-    <ArenaCamera shake={feedback.shake} knockout={feedback.knockout} />
-    {bloom && !light && <ArenaBloom />}
+    <ArenaCamera feedback={feedback} />
+    {bloom && !light && <ArenaCinematicLook feedback={feedback} />}
   </>
 }
 
 /**
- * Optional bloom: emissive lights, sparks and the special's flash glow. It takes over rendering
- * (priority 1), at the cost of extra full-screen passes, so it is off by default and never in Light quality.
+ * Optional cinematic look: bloom on lamps, LEDs, sparks and the special's flash, then a grade with a
+ * vignette, colour fringes on heavy blows and a drained, contrasty knockout. It takes over rendering
+ * (priority 1), at the cost of extra full-screen passes, so it is never used in Light quality.
  */
-function ArenaBloom() {
+function ArenaCinematicLook({ feedback }: { feedback: ArenaFeedback }) {
   const gl = useThree((state) => state.gl)
   const scene = useThree((state) => state.scene)
   const camera = useThree((state) => state.camera)
   const width = useThree((state) => state.size.width)
   const height = useThree((state) => state.size.height)
-  const composer = useMemo(() => {
+  const { composer, bloom, grade } = useMemo(() => {
     const result = new EffectComposer(gl)
+    const bloomPass = new UnrealBloomPass(new Vector2(256, 256), 0.45, 0.5, 1.15)
+    const gradePass = createGradePass()
     result.addPass(new RenderPass(scene, camera))
-    result.addPass(new UnrealBloomPass(new Vector2(256, 256), 0.6, 0.45, 0.82))
+    result.addPass(bloomPass)
     result.addPass(new OutputPass())
-    return result
+    result.addPass(gradePass)
+    return { composer: result, bloom: bloomPass, grade: gradePass }
   }, [gl, scene, camera])
   useEffect(() => {
     composer.setPixelRatio(gl.getPixelRatio())
     composer.setSize(width, height)
-  }, [composer, gl, width, height])
-  useEffect(() => () => composer.dispose(), [composer])
-  useFrame((_state, delta) => composer.render(delta), 1)
+    grade.uniforms.aspect.value = width / Math.max(1, height)
+  }, [composer, grade, gl, width, height])
+  useEffect(() => () => { grade.material.dispose(); composer.dispose() }, [composer, grade])
+  useFrame((_state, delta) => {
+    const knockout = feedback.knockout.closeUp
+    const impact = feedback.reducedMotion ? 0 : feedback.shake.trauma
+    bloom.strength = 0.45 + feedback.flash.strength * 1.1 + knockout * 0.4
+    grade.uniforms.impact.value = impact * impact
+    grade.uniforms.knockout.value = knockout
+    composer.render(delta)
+  }, 1)
   return null
 }
 
@@ -369,58 +391,65 @@ function ArenaScene({ light, feedback, arena }: { light: boolean; feedback: Aren
 
 const focusTarget = new Vector3()
 const lookTarget = new Vector3()
-const closeTarget = new Vector3()
+const orbitPosition = new Vector3()
+const viewDirection = new Vector3()
 
-function ArenaCamera({ shake, knockout }: { shake: CameraShake; knockout: KnockoutCinematic }) {
+/**
+ * Third-person camera hung from the player's head: it moves, ducks and swings with the robot, rolls a
+ * little with its lean, kicks with heavy blows and, on a knockout, swings low around the fallen robot.
+ */
+function ArenaCamera({ feedback }: { feedback: ArenaFeedback }) {
   const camera = useThree((state) => state.camera) as PerspectiveCamera
   const width = useThree((state) => state.size.width)
   const height = useThree((state) => state.size.height)
-  const view = useSettingsStore((state) => state.cameraView)
-  const base = useRef(new Vector3())
-  const aim = useRef(new Vector3())
-  const follow = useRef({ playerX: 0, playerZ: 0, opponentX: 0, opponentZ: 0, primed: false })
+  const follow = useRef({ pivot: new Vector3(), opponentX: 0, opponentZ: 0, roll: 0, knockoutFrom: new Vector3(), inKnockout: false, primed: false })
   const offset = useRef({ x: 0, y: 0, z: 0 })
-  useEffect(() => {
-    camera.fov = view === 'chase' ? CHASE_CAMERA_FOV : ARENA_CAMERA_FOV
-    camera.updateProjectionMatrix()
-    follow.current.primed = false
-    base.current.fromArray(getArenaCameraPosition(width / height))
-    aim.current.set(...ARENA_CAMERA_TARGET)
-  }, [camera, width, height, view])
   useFrame((_state, elapsed) => {
-    const paused = matchRuntime.snapshot.pauseReason !== null
-    if (!paused) shake.step(elapsed)
-    if (view === 'chase') {
-      const { player, opponent } = matchRuntime.fighters
-      const state = follow.current
-      // Eased, and following most of a sideways dodge so the player's robot never drifts in front of the opponent.
-      const ease = state.primed ? -Math.expm1(-Math.max(0, Math.min(Number.isFinite(elapsed) ? elapsed : 0, 0.1)) * 3.5) : 1
-      state.playerX += (player.position[0] * 0.85 - state.playerX) * ease
-      state.playerZ += (player.position[2] - state.playerZ) * ease
-      state.opponentX += (opponent.position[0] * 0.85 - state.opponentX) * ease
-      state.opponentZ += (opponent.position[2] - state.opponentZ) * ease
-      state.primed = true
-      const frame = getChaseCamera([state.playerX, state.playerZ], [state.opponentX, state.opponentZ], width / height)
-      base.current.fromArray(frame.position)
-      aim.current.fromArray(frame.target)
-    }
-    if (shake.trauma <= 0) offset.current = { x: 0, y: 0, z: 0 }
-    else shake.offset(offset.current)
-    lookTarget.copy(aim.current)
-    camera.position.copy(base.current)
+    const { shake, knockout } = feedback
+    const dt = Math.max(0, Math.min(Number.isFinite(elapsed) ? elapsed : 0, 0.1))
+    if (matchRuntime.snapshot.pauseReason === null) shake.step(dt)
+    const { player, opponent } = matchRuntime.fighters
+    const state = follow.current
+    const reduced = feedback.reducedMotion
+    const ease = (rate: number) => state.primed ? -Math.expm1(-dt * rate) : 1
+    // Tight on the head, so the camera feels attached, but smooth enough to hide tracking jitter.
+    const head = chasePivot([player.position[0], player.position[2]], [feedback.playerHead.x, feedback.playerHead.y, feedback.playerHead.z])
+    state.pivot.x += (head[0] - state.pivot.x) * ease(reduced ? 4 : 10)
+    state.pivot.y += (head[1] - state.pivot.y) * ease(reduced ? 4 : 10)
+    state.pivot.z += (head[2] - state.pivot.z) * ease(reduced ? 4 : 10)
+    state.opponentX += (opponent.position[0] - state.opponentX) * ease(6)
+    state.opponentZ += (opponent.position[2] - state.opponentZ) * ease(6)
+    state.primed = true
+    const frame = getChaseCamera([state.pivot.x, state.pivot.y, state.pivot.z], [state.opponentX, state.opponentZ], width / Math.max(1, height))
+    camera.position.fromArray(frame.position)
+    lookTarget.fromArray(frame.target)
+
+    // Rolls with the robot's sideways lean (head relative to its feet), up to about 4 degrees.
+    viewDirection.subVectors(lookTarget, camera.position).normalize()
+    const lean = (state.pivot.x - player.position[0]) * -viewDirection.z + (state.pivot.z - player.position[2]) * viewDirection.x
+    state.roll += ((reduced ? 0 : -lean * 0.15) - state.roll) * ease(6)
+    camera.position.addScaledVector(viewDirection, shake.push)
+
     const closeUp = knockout.closeUp
     if (closeUp > 0) {
-      // Closes in along the usual line of sight, keeping the fallen robot centred.
+      if (!state.inKnockout) { state.knockoutFrom.copy(camera.position); state.inKnockout = true }
       const { focus } = knockout
       focusTarget.set(focus.x, focus.y, focus.z)
-      closeTarget.copy(base.current).sub(focusTarget).setLength(3.1).add(focusTarget)
-      camera.position.lerp(closeTarget, closeUp * 0.7)
+      orbitPosition.fromArray(getKnockoutCamera([focus.x, focus.y, focus.z], [state.knockoutFrom.x, state.knockoutFrom.y, state.knockoutFrom.z], knockout.sweep))
+      camera.position.lerp(orbitPosition, closeUp)
       lookTarget.lerp(focusTarget, closeUp)
-    }
+    } else state.inKnockout = false
+
+    if (shake.trauma <= 0) offset.current = { x: 0, y: 0, z: 0 }
+    else shake.offset(offset.current)
     camera.position.x += offset.current.x
     camera.position.y += offset.current.y
     camera.position.z += offset.current.z
     camera.lookAt(lookTarget)
+    camera.rotateZ(state.roll + shake.roll)
+    // Recoiling widens the view for an instant; the knockout narrows it like a long lens.
+    const fov = CHASE_CAMERA_FOV - shake.push * 25 - closeUp * 12
+    if (Math.abs(camera.fov - fov) > 0.01) { camera.fov = fov; camera.updateProjectionMatrix() }
   })
   return null
 }
@@ -484,7 +513,7 @@ function ArenaCanvas() {
   return <div className="arena-canvas-shell" role="img" aria-label="Arena 3D: ringue de boxe com o robô do jogador e o adversário.">
     <ArenaBoundary key={revision} onRetry={retry}>
       {lost ? <ArenaFailure onRetry={retry}>A conexão com a GPU foi interrompida. Reabra a visualização e retome o combate pelos controles.</ArenaFailure>
-        : <Canvas key={revision} frameloop="demand" camera={{ position: [-7.4, 4.85, 5.7], fov: ARENA_CAMERA_FOV, near: 0.1, far: 100 }}
+        : <Canvas key={revision} frameloop="demand" camera={{ position: [-1.55, CHASE_HEAD_Y + 1.15, COMBAT_RULES.playerStartZ - 1.6], fov: CHASE_CAMERA_FOV, near: 0.1, far: 100 }}
           dpr={quality === 'light' ? 1 : [1, 1.5]} shadows={quality === 'balanced'}
           gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
           onCreated={({ gl }) => setCanvas(gl.domElement)}

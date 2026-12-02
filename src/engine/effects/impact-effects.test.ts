@@ -88,6 +88,27 @@ describe('ImpactPulses and CameraShake', () => {
     shake.add(Number.NaN)
     shake.add(-1)
     expect(shake.trauma).toBe(0)
+    expect(shake.roll).toBe(0)
+  })
+
+  it('kicks the camera along its line of sight and springs back to rest', () => {
+    const shake = new CameraShake()
+    shake.kick(-1)
+    let deepest = 0
+    for (let frame = 0; frame < 120; frame++) {
+      shake.step(1 / 60)
+      deepest = Math.min(deepest, shake.push)
+    }
+    expect(deepest).toBeLessThan(-0.08)
+    expect(deepest).toBeGreaterThan(-0.25)
+    expect(shake.push).toBe(0)
+    // A long frame cannot make the spring blow up.
+    shake.kick(5)
+    shake.step(10)
+    expect(Math.abs(shake.push)).toBeLessThan(0.25)
+    shake.kick(Number.NaN)
+    shake.clear()
+    expect(shake.push).toBe(0)
   })
 })
 
