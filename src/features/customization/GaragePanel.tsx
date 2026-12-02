@@ -2,7 +2,7 @@ import { Component, Suspense, lazy } from 'react'
 import type { ReactNode } from 'react'
 import { LoaderCircle, RotateCcw, Wrench } from 'lucide-react'
 import { useProfileStore, useRobotName } from '../../stores/profile-store'
-import { ARENAS, ARMORS, HEADS, LIGHTS, NAME_MAX_LENGTH, SHOULDERS } from './catalog'
+import { ARMORS, HEADS, LIGHTS, NAME_MAX_LENGTH, SHOULDERS } from './catalog'
 
 const GarageCanvas = lazy(() => import('./GarageCanvas'))
 
@@ -35,7 +35,7 @@ function ChoiceGroup<Id extends string>({ legend, name, value, options, onChange
 }
 
 export function GaragePanel() {
-  const { name, look, arena, setName, setLook, setArena, restoreRobot } = useProfileStore()
+  const { name, look, setName, setLook, restoreRobot } = useProfileStore()
   const shownName = useRobotName()
   return <section className="expansion-panel garage-panel" aria-labelledby="garage-title">
     <header className="expansion-heading"><div><span className="panel-eyebrow"><Wrench size={13} aria-hidden="true" />PERSONALIZAÇÃO · FASE 07</span><h2 id="garage-title">Garagem</h2><p>Aparência e nome são só visuais. Alcance, dano e área de contato não mudam.</p></div>
@@ -53,7 +53,6 @@ export function GaragePanel() {
         <ChoiceGroup legend="Luzes" name="light" value={look.light} onChange={(light) => setLook({ light })} options={LIGHTS.map(({ id, label, color }) => ({ id, label, swatch: color }))} />
         <ChoiceGroup legend="Cabeça" name="head" value={look.head} onChange={(head) => setLook({ head })} options={HEADS} />
         <ChoiceGroup legend="Ombreiras" name="shoulders" value={look.shoulders} onChange={(shoulders) => setLook({ shoulders })} options={SHOULDERS} />
-        <ChoiceGroup legend="Cenário da arena" name="arena" value={arena} onChange={setArena} options={ARENAS} />
       </div>
     </div>
   </section>

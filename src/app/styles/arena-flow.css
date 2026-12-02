@@ -1,0 +1,593 @@
+/* 0.12: fight setup screen, full-window fight with the webcam in a corner, and the settings window. */
+
+/* ---------- Setup screen ---------- */
+
+.combat-workspace-grid.is-arena {
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 330px);
+}
+
+.combat-workspace-grid.is-arena > .combat-panel {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.combat-workspace-grid.is-arena > .camera-panel.is-setup {
+  grid-column: 2;
+  grid-row: 1;
+  position: sticky;
+  top: 20px;
+}
+
+.combat-panel.is-setup .combat-stage {
+  height: clamp(280px, 30vw, 440px);
+}
+
+.combat-setup {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 260px);
+  gap: 24px;
+  padding: 22px 24px 26px;
+}
+
+.combat-start {
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start;
+}
+
+.combat-start .combat-readiness {
+  padding: 0;
+}
+
+.combat-primary-action.is-start {
+  min-height: 66px;
+  border-radius: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1;
+  text-transform: uppercase;
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+}
+
+.combat-primary-action.is-start:not(:disabled):hover {
+  background: var(--orange-soft);
+}
+
+.match-arenas > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.match-arena {
+  display: flex;
+  min-height: 96px;
+  padding: 12px;
+  align-items: flex-end;
+  cursor: pointer;
+  border: 1px solid #33383b;
+  background-size: cover;
+  transition: border-color .15s, filter .15s;
+}
+
+.match-arena > span {
+  display: grid;
+  gap: 3px;
+}
+
+.match-arena strong {
+  color: #f0eeec;
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.match-arena small {
+  color: #b2b6b8;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+/* A hint of each scene's light, without loading its textures here. */
+.match-arena.is-gym { background-image: linear-gradient(0deg, #000000e6 30%, #00000040), radial-gradient(ellipse at 50% 0, #d9a35a66, transparent 60%), linear-gradient(#2a2622, #121110); }
+.match-arena.is-stadium { background-image: linear-gradient(0deg, #000000e6 30%, #00000040), radial-gradient(ellipse at 30% 0, #6fd2ff66, transparent 55%), radial-gradient(ellipse at 75% 10%, #ff6a1a55, transparent 50%), linear-gradient(#1b2230, #0c0f14); }
+.match-arena.is-warehouse { background-image: linear-gradient(0deg, #000000e6 30%, #00000040), radial-gradient(circle at 50% 0, #f3e3b855, transparent 45%), linear-gradient(#1d2220, #0b0d0c); }
+
+.match-setup label.match-arena.is-selected {
+  background-color: transparent;
+  box-shadow: inset 0 -3px 0 var(--orange);
+}
+
+/* ---------- Webcam card on the setup screen ---------- */
+
+.camera-panel.is-setup .stage-ruler,
+.camera-panel.is-setup .stage-resolution,
+.camera-panel.is-setup .framing-guide-label {
+  display: none;
+}
+
+.robot-laboratory .camera-panel.is-setup .camera-viewport {
+  height: auto;
+  min-height: 0;
+}
+
+.camera-panel.is-setup .camera-controls {
+  padding: 14px 18px 4px;
+}
+
+.camera-panel.is-setup .camera-primary {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.camera-panel.is-setup .camera-privacy {
+  margin-top: 4px;
+}
+
+.ready-check {
+  display: grid;
+  gap: 10px;
+  padding: 12px 18px 6px;
+}
+
+.ready-check-steps {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ready-check-steps > li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #80868a;
+  font-size: 12px;
+}
+
+.ready-check-steps > li > span {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid #454a4d;
+  color: #9ba1a4;
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.ready-check-steps > li.is-current {
+  color: #e4e6e7;
+}
+
+.ready-check-steps > li.is-current > span {
+  border-color: var(--orange);
+  color: var(--orange-soft);
+}
+
+.ready-check-steps > li.is-done {
+  color: #9cdbc7;
+}
+
+.ready-check-steps > li.is-done > span {
+  border-color: #3b6458;
+  background: #20302955;
+  color: #93dcc1;
+}
+
+.ready-check-message {
+  margin: 0;
+  color: #a3a9ac;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ready-check-actions > button {
+  width: 100%;
+}
+
+/* ---------- Full-window fight ---------- */
+
+html.is-in-match,
+html.is-in-match body {
+  overflow: hidden;
+}
+
+.combat-panel.is-in-match {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  border: 0;
+  background: #000;
+  clip-path: none;
+}
+
+.combat-panel.is-in-match::before {
+  display: none;
+}
+
+.combat-panel.is-in-match .combat-stage {
+  height: 100%;
+  border: 0;
+}
+
+.combat-toolbar {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  z-index: 7;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.combat-toolbar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid #575d6199;
+  background: #000000b8;
+  color: #d5d9db;
+  font-size: 12px;
+  transition: border-color .15s, background .15s;
+}
+
+.combat-toolbar-button:hover:not(:disabled) {
+  border-color: var(--orange);
+}
+
+.combat-toolbar-button:disabled {
+  opacity: .45;
+}
+
+.combat-toolbar-button.is-icon {
+  width: 42px;
+  padding: 0;
+}
+
+.combat-toolbar-button.is-primary {
+  border-color: #ff9566;
+  background: var(--orange);
+  color: #1a1b1b;
+  font-weight: 600;
+}
+
+.combat-toolbar-button.is-exit:hover {
+  border-color: #ff3b30cc;
+  color: #ffb3ad;
+}
+
+/* Banners that hold buttons take clicks; the others stay transparent to the pointer. */
+.combat-stage-banner:has(button) {
+  pointer-events: auto;
+}
+
+.combat-stage-banner > .combat-primary-action {
+  margin-top: 6px;
+}
+
+.combat-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.combat-stage-banner .combat-results {
+  width: 100%;
+  padding: 0;
+  text-align: left;
+}
+
+.combat-stage-banner .combat-results > summary {
+  padding: 8px 0;
+  color: #a9aeb1;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.combat-stage-banner .combat-results table {
+  font-size: 11px;
+}
+
+.combat-stage-banner .combat-results th,
+.combat-stage-banner .combat-results td {
+  padding: 6px 8px;
+}
+
+.combat-replay-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  z-index: 7;
+  width: min(760px, calc(100% - 40px));
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border: 1px solid #575d6199;
+  background: #000000cc;
+}
+
+.combat-panel.is-in-match .combat-toolbar:has(~ .combat-replay-dock) {
+  bottom: 96px;
+}
+
+.combat-stage > .combat-quality-hint {
+  position: absolute;
+  top: 132px;
+  left: 50%;
+  z-index: 7;
+  width: min(560px, calc(100% - 40px));
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+/* ---------- Webcam in the corner of the fight ---------- */
+
+.camera-panel.is-pip {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 110;
+  width: clamp(170px, 19vw, 300px);
+  border: 1px solid #ff6a1a77;
+  background: #000;
+  box-shadow: 0 14px 40px #000a;
+}
+
+.camera-panel.is-pip.is-hidden {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.camera-panel.is-pip .panel-heading,
+.camera-panel.is-pip .camera-controls,
+.camera-panel.is-pip .camera-privacy,
+.camera-panel.is-pip .camera-error,
+.camera-panel.is-pip .stage-grid,
+.camera-panel.is-pip .stage-ruler,
+.camera-panel.is-pip .stage-tip,
+.camera-panel.is-pip .stage-resolution,
+.camera-panel.is-pip .framing-guide,
+.camera-panel.is-pip .camera-offline,
+.camera-panel.is-pip .camera-loading {
+  display: none;
+}
+
+.camera-panel.is-pip .camera-stage {
+  border: 0;
+}
+
+.robot-laboratory .camera-panel.is-pip .camera-viewport {
+  height: auto;
+  min-height: 0;
+}
+
+.camera-panel.is-pip .stage-label {
+  font-size: 8px;
+}
+
+/* ---------- Header gear and settings window ---------- */
+
+.header-settings {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #3a3e41;
+  background: #1a1c1e;
+  color: #c3c7c9;
+  transition: border-color .15s, color .15s;
+}
+
+.header-settings:hover {
+  border-color: var(--orange);
+  color: var(--orange-soft);
+}
+
+.settings-dialog {
+  margin: auto;
+  width: min(520px, calc(100% - 32px));
+  max-height: min(86vh, 760px);
+  padding: 0;
+  border: 1px solid #3d4143;
+  border-top: 2px solid var(--orange);
+  background: #131517;
+  color: #e7e9ea;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%);
+}
+
+.settings-dialog::backdrop {
+  background: #000000b3;
+}
+
+.settings-body {
+  display: grid;
+  gap: 4px;
+  padding: 4px 24px 22px;
+}
+
+.settings-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0 8px;
+}
+
+.settings-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 500;
+  letter-spacing: .6px;
+  text-transform: uppercase;
+}
+
+.settings-heading h2 > svg {
+  color: var(--orange);
+}
+
+.settings-close {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #3a3e41;
+  background: transparent;
+  color: #b9bec1;
+}
+
+.settings-group {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid #2c3033;
+}
+
+.settings-group > h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 2px;
+  color: #81878a;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.settings-group .toggle-row {
+  width: 100%;
+  justify-content: space-between;
+  color: #d0d4d6;
+  font-size: 13px;
+}
+
+.settings-group .combat-sound-toggle {
+  justify-self: start;
+}
+
+.settings-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #d0d4d6;
+  font-size: 13px;
+}
+
+.settings-fps {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  color: #d0d4d6;
+  font-size: 13px;
+}
+
+.settings-fps > strong {
+  color: var(--orange-soft);
+  font-family: var(--mono);
+}
+
+.settings-note {
+  color: #8f9598;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.settings-keys {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.settings-keys > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-keys dt {
+  min-width: 44px;
+}
+
+.settings-keys dd {
+  margin: 0;
+  color: #b9bec1;
+  font-size: 12px;
+}
+
+.settings-keys kbd {
+  display: inline-block;
+  min-width: 26px;
+  padding: 2px 7px;
+  border: 1px solid #4b5053;
+  border-bottom-width: 2px;
+  background: #1c1f21;
+  color: #e3e6e7;
+  font-family: var(--mono);
+  font-size: 11px;
+  text-align: center;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 1100px) {
+  .combat-workspace-grid.is-arena {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .combat-workspace-grid.is-arena > .camera-panel.is-setup {
+    grid-column: 1;
+    grid-row: 2;
+    position: static;
+    max-width: 560px;
+  }
+}
+
+@media (max-width: 760px) {
+  .combat-setup {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 18px 16px 22px;
+  }
+
+  .combat-start {
+    position: static;
+  }
+
+  .match-arenas > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .match-arena {
+    min-height: 72px;
+  }
+
+  .combat-toolbar {
+    left: 12px;
+    bottom: 12px;
+    right: 140px;
+  }
+
+  .camera-panel.is-pip {
+    right: 12px;
+    bottom: 12px;
+    width: 120px;
+  }
+}

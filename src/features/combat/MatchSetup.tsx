@@ -8,7 +8,7 @@ import { useMatchStore } from '../../stores/match-store'
 import type { MatchKind } from '../../stores/match-store'
 import { useProfileStore } from '../../stores/profile-store'
 import { useProgressStore } from '../../stores/progress-store'
-import { RIVAL_APPEARANCES } from '../customization/catalog'
+import { ARENAS, RIVAL_APPEARANCES } from '../customization/catalog'
 import { matchRuntime } from './match-runtime'
 
 const MODES: readonly { id: MatchKind; label: string; note: string; Icon: LucideIcon }[] = [
@@ -70,6 +70,18 @@ function TrainingIntro() {
   </div>
 }
 
+function ArenaPicker({ disabled }: { disabled: boolean }) {
+  const arena = useProfileStore((state) => state.arena)
+  const setArena = useProfileStore((state) => state.setArena)
+  return <fieldset className="match-arenas" disabled={disabled}>
+    <legend>Cenário</legend>
+    <div>{ARENAS.map(({ id, label, description }) => <label key={id} className={`match-arena is-${id} ${arena === id ? 'is-selected' : ''}`}>
+      <input className="sr-only" type="radio" name="match-arena" value={id} checked={arena === id} onChange={() => setArena(id)} />
+      <span><strong>{label}</strong><small>{description}</small></span>
+    </label>)}</div>
+  </fieldset>
+}
+
 /** Chooses the next webcam match. Demonstrations pick a random opponent on their own. */
 export function MatchSetup({ disabled }: { disabled: boolean }) {
   const kind = useMatchStore((state) => state.kind)
@@ -84,7 +96,7 @@ export function MatchSetup({ disabled }: { disabled: boolean }) {
   return <section className="match-setup" aria-labelledby="match-setup-title">
     <h3 id="match-setup-title" className="sr-only">Escolha a próxima luta</h3>
     <fieldset className="match-setup-modes" disabled={disabled}>
-      <legend className="sr-only">Tipo de luta</legend>
+      <legend>Modo</legend>
       {MODES.map(({ id, label, note, Icon }) => <label key={id} className={kind === id ? 'is-selected' : ''}>
         <input className="sr-only" type="radio" name="match-kind" value={id} checked={kind === id} onChange={() => matchRuntime.select(id)} />
         <Icon size={16} aria-hidden="true" /><span><strong>{label}</strong><small>{note}</small></span>
@@ -107,6 +119,7 @@ export function MatchSetup({ disabled }: { disabled: boolean }) {
     </div>}
     {kind === 'circuit' && <CircuitLadder disabled={disabled} />}
     {kind === 'training' && <TrainingIntro />}
+    <ArenaPicker disabled={disabled} />
 
     {tip && kind !== 'training' && <p className="match-setup-tip"><Lightbulb size={14} aria-hidden="true" /><span><strong>Contra {tip.name}:</strong> {tip.tip}</span></p>}
     {!persistent && <p className="expansion-warning" role="status">O navegador não permitiu salvar o progresso. Ele vale só para esta sessão.</p>}

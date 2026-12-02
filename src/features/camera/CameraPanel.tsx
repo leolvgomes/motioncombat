@@ -4,6 +4,7 @@ import { BodyGuide } from '../../components/ui/BodyGuide'
 import { StatusBadge } from '../../components/ui/StatusBadge'
 import { Toggle } from '../../components/ui/Toggle'
 import { useLabStore } from '../../stores/lab-store'
+import { ReadyCheck } from '../motion-tracking/ReadyCheck'
 import { useMotionTracking } from '../motion-tracking/use-motion-tracking'
 
 const LOADING_COPY = {
@@ -16,7 +17,14 @@ function elapsedTime(seconds: number): string {
   return `${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`
 }
 
-export function CameraPanel() {
+/**
+ * `full`: the laboratory camera with every control. `setup`: a compact card that also guides the
+ * calibration before a fight. `pip`: a small window in the corner of the fight, only the image.
+ * The same video element serves all three, so switching never restarts the camera.
+ */
+export type CameraVariant = 'full' | 'setup' | 'pip'
+
+export function CameraPanel({ variant = 'full' }: { variant?: CameraVariant }) {
   const panelRef = useRef<HTMLElement>(null)
   const { videoRef, canvasRef, videoSize, start, stop } = useMotionTracking()
   const session = useLabStore((state) => state.session)
@@ -60,11 +68,14 @@ export function CameraPanel() {
           ? 'Mova-se para o centro da imagem.'
           : 'Mantenha ombros, cotovelos e punhos visíveis e boa iluminação.'
 
-  return <section className="camera-panel" ref={panelRef} aria-labelledby="camera-title">
+  const full = variant === 'full'
+  const pip = variant === 'pip'
+
+  return <section className={`camera-panel is-${variant} ${pip && !running ? 'is-hidden' : ''}`} ref={panelRef} aria-labelledby="camera-title">
     <div className="panel-heading">
       <div>
-        <span className="panel-eyebrow"><Camera size={13} aria-hidden="true" />CAPTURA DE MOVIMENTO</span>
-        <h2 className="panel-title" id="camera-title">Sua câmera</h2>
+        <span className="panel-eyebrow"><Camera size={13} aria-hidden="true" />{full ? 'CAPTURA DE MOVIMENTO' : 'VOCÊ'}</span>
+        <h2 className="panel-title" id="camera-title">{full ? 'Sua câmera' : 'Sua webcam'}</h2>
       </div>
       <StatusBadge active={tracking}>{tracking ? 'Rastreamento ativo' : running ? 'Buscando corpo' : loading ? 'Conectando' : 'Rastreamento inativo'}</StatusBadge>
     </div>
@@ -78,7 +89,7 @@ export function CameraPanel() {
         <div className="stage-corner bl" aria-hidden="true" /><div className="stage-corner br" aria-hidden="true" />
         <div className="stage-ruler" aria-hidden="true"><span>00</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
         <span className="stage-label"><span className={running ? 'status-dot is-active' : 'status-dot'} />{running ? 'LIVE INPUT' : 'CAMERA FEED'}<span>01</span></span>
-        <button className="fullscreen-button" type="button" onClick={() => { void toggleFullscreen() }} disabled={!fullscreenSupported} aria-label="Alternar tela cheia da câmera" title={fullscreenSupported ? 'Alternar tela cheia' : 'Tela cheia indisponível neste navegador'}><Expand size={16} aria-hidden="true" /></button>
+        {full && <button className="fullscreen-button" type="button" onClick={() => { void toggleFullscreen() }} disabled={!fullscreenSupported} aria-label="Alternar tela cheia da câmera" title={fullscreenSupported ? 'Alternar tela cheia' : 'Tela cheia indisponível neste navegador'}><Expand size={16} aria-hidden="true" /></button>}
 
         {!running && !loading && <div className="camera-offline">
           <BodyGuide />
@@ -97,9 +108,10 @@ export function CameraPanel() {
         {active ? <VideoOff size={18} aria-hidden="true" /> : <Video size={18} aria-hidden="true" />}
         {loading ? 'Cancelar conexão' : running ? 'Desligar câmera' : 'Iniciar câmera'}
       </button>
-      <span className="session-clock"><span className={running ? 'status-dot is-active' : 'status-dot'} />{running ? elapsedTime(metrics?.elapsedSeconds ?? 0) : '00:00'}<span>SESSÃO LOCAL</span></span>
-      <div className="camera-toggles"><Toggle label="Exibir esqueleto" checked={showSkeleton} onChange={toggleSkeleton} /><Toggle label="Espelhar vídeo" checked={mirrored} onChange={toggleMirror} /></div>
+      {full && <span className="session-clock"><span className={running ? 'status-dot is-active' : 'status-dot'} />{running ? elapsedTime(metrics?.elapsedSeconds ?? 0) : '00:00'}<span>SESSÃO LOCAL</span></span>}
+      {full && <div className="camera-toggles"><Toggle label="Exibir esqueleto" checked={showSkeleton} onChange={toggleSkeleton} /><Toggle label="Espelhar vídeo" checked={mirrored} onChange={toggleMirror} /></div>}
     </div>
+    {variant === 'setup' && <ReadyCheck />}
     <div className="camera-privacy"><LockKeyhole size={12} aria-hidden="true" /><span>Sua câmera é processada neste dispositivo. Nenhuma imagem é enviada ou gravada.</span></div>
   </section>
 }

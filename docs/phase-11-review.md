@@ -1,6 +1,6 @@
 # Entrega para revisão — fase 11
 
-Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1). Versão: 0.11.1. Escopo: identidade visual e câmera, a partir da pasta de referências no Pinterest (HUDs técnicos, telas de seleção, faixas de luta e ringues). O online passa a ser a fase 12.
+Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1 e 0.11.2). Versão: 0.11.2. Escopo: identidade visual e câmera, a partir da pasta de referências no Pinterest (HUDs técnicos, telas de seleção, faixas de luta e ringues). O online passa a ser a fase 12.
 
 ## O que entrou
 
@@ -51,14 +51,30 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1). Versão: 0.11.1. Escopo: i
   - Vinheta e contraste leves; franjas de cor nos golpes pesados; imagem desbotada e mais dura durante o nocaute.
 - Com "reduzir movimento" ligado no sistema, tremor, inclinação e câmera lenta continuam desligados, e a câmera segue mais devagar.
 
+### 0.11.2: interface mais simples
+- **Preparação antes da luta:** a aba Arena virou uma tela só de escolhas:
+  - modo (luta rápida, circuito, treino);
+  - adversário e dificuldade, ou a escada do circuito;
+  - cenário, que saiu da Garagem;
+  - cartão **Sua webcam** com os dois passos (ligar a câmera, calibrar) e o botão **Lutar**.
+  - Os painéis de leitura de gestos e de diagnóstico ficaram só no Laboratório.
+- **Luta em janela inteira:** do "Vá para a sua posição" até o resultado, a arena ocupa a janela toda.
+  - A webcam vira uma janelinha no canto inferior direito, só com a imagem e o esqueleto.
+  - Uma barra no canto inferior esquerdo tem Pausar/Retomar, engrenagem, tela cheia (**F**) e Sair.
+  - Pausa e resultado têm os próprios botões sobre o ringue; as estatísticas ficam num "Estatísticas da partida" recolhível.
+  - O replay ganha uma barra própria embaixo.
+  - Voltar à preparação sai da tela cheia do navegador.
+- **Engrenagem de configurações:** uma janela com som e volume, efeitos, qualidade 3D e FPS, webcam (esqueleto, espelho, resolução) e atalhos. Ela fica no topo da página, na barra lateral e sobre a luta. Abrir durante a luta pausa o combate.
+
 ## Verificações executadas
 
 | Verificação | Resultado |
 | --- | --- |
-| `npm test` | **578 testes aprovados** na 0.11.1 (os testes da vista de Transmissão saíram com ela) |
+| `npm test` | **579 testes aprovados** na 0.11.2 (578 na 0.11.1, mais a regra de quando a luta ocupa a janela) |
 | TypeScript estrito e `npm run build` | Aprovados |
 | Chrome, build de produção | Os três cenários nas duas câmeras; demonstrações com contagem, "LUTE!", aviso de golpe e rótulo de impacto; garagem e laboratório com a nova identidade; largura de 390 px sem rolagem lateral |
 | FPS da arena (Intel UHD, sem webcam) | Leve: 67 a 72 (academia e galpão) e 54 a 64 (arena principal). Equilibrada: 61 a 69, 53 a 60 e 51 a 58, respectivamente. |
+| Chrome na 0.11.2 (1536 px) | Preparação, engrenagem (pausa a luta), demonstração em janela inteira até o resultado, replay e Voltar à preparação |
 | FPS na 0.11.1 (academia, demonstração) | Leve: 70 a 72. Equilibrada: 51 a 71 (a 0.11.0 deu 57 a 74 na mesma sessão). Equilibrada com brilho: 32 a 57. |
 
 **Testes novos:**
@@ -72,6 +88,7 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1). Versão: 0.11.1. Escopo: i
 - Mapeamento dos cenários antigos.
 
 **Não verificado:**
+- Na 0.11.2: a janelinha da webcam com a câmera de verdade (testei a posição e o tamanho simulando a imagem) e a interface nova em celular (a janela do navegador de teste não aceitou redimensionar).
 - A 3ª pessoa jogando de verdade com a webcam.
 - O FPS com MediaPipe e a cena 3D rodando juntos.
 
@@ -81,6 +98,7 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1). Versão: 0.11.1. Escopo: i
 2. Abaixe e incline o corpo: a câmera deve acompanhar sem tremer com o ruído do rastreamento.
 3. Passe pelos três cenários na Garagem ou abaixo da arena e veja o FPS da arena em cada um.
 4. Confira a nova interface nas abas Arena, Laboratório, Garagem e Carreira.
+5. Monte uma luta, ligue e calibre a webcam no cartão ao lado e clique Lutar: a luta deve tomar a janela, com você no canto inferior direito. Teste a engrenagem, o **F** e o Sair.
 
 ## Limitações
 
@@ -91,4 +109,4 @@ Data: 30/11/2026, com ajustes em 02/12/2026 (0.11.1). Versão: 0.11.1. Escopo: i
 - Os golpes, o tamanho dos robôs e o motor de combate não mudaram.
 - Duas dependências novas, só de fontes: `@fontsource/teko` e `@fontsource/chakra-petch`. Elas são empacotadas no build, sem acesso ao Google Fonts.
 
-Commits sugeridos: `feat: add third-person camera, boxing ring sceneries and visual identity` (0.11.0) e `feat(arena): attach third-person camera to the player's head and add cinematic knockout` (0.11.1).
+Commits sugeridos: `feat: add third-person camera, boxing ring sceneries and visual identity` (0.11.0) `feat(arena): attach third-person camera to the player's head and add cinematic knockout` (0.11.1) e `feat(ui): add fight setup screen, full-window fight with webcam corner and settings dialog` (0.11.2).

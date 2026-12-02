@@ -41,34 +41,6 @@
   color: var(--orange);
 }
 
-.combat-workspace-grid.is-arena > .camera-panel {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.combat-workspace-grid.is-arena > .combat-motion-panel {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.combat-workspace-grid.is-arena .motion-engine-grid {
-  grid-template-columns: minmax(0, 1fr);
-}
-
-.combat-workspace-grid.is-arena .motion-recognition {
-  border-left: 0;
-  border-top: 1px solid #34383b;
-}
-
-.combat-workspace-grid.is-arena .motion-panel-header {
-  flex-wrap: wrap;
-}
-
-.combat-workspace-grid.is-arena .camera-viewport {
-  height: auto;
-  min-height: 320px;
-}
-
 .combat-panel {
   grid-column: 1 / -1;
   min-width: 0;
@@ -92,27 +64,6 @@
   color: #e7e9ea;
   font-size: 28px;
   font-weight: 500;
-}
-
-.combat-match-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 6px 9px;
-  border: 1px solid #414548;
-  border-radius: 4px;
-  background: #25292b55;
-  color: #a9aeb1;
-  font-size: 11px;
-}
-
-.combat-match-status.is-live {
-  border-color: #3b6458;
-  color: #9cdbc7;
-}
-
-.combat-match-status.is-live .status-dot {
-  background: #93dcc1;
 }
 
 .combat-stage {
@@ -524,23 +475,6 @@
   color: #e4b08a;
 }
 
-.combat-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 19px 24px 17px;
-}
-
-.combat-match-actions,
-.combat-display-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 .combat-primary-action,
 .combat-secondary-action {
   display: inline-flex;
@@ -577,27 +511,6 @@
   opacity: .4;
 }
 
-.combat-display-settings {
-  margin-left: auto;
-}
-
-.combat-scene-fps {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-right: 12px;
-  color: #788084;
-  font-family: var(--mono);
-  font-size: 9px;
-}
-
-.combat-scene-fps > strong {
-  color: #c1c6c9;
-  font-size: 14px;
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
 .combat-quality-label {
   color: #8a9094;
   font-size: 11px;
@@ -624,25 +537,6 @@
   right: 9px;
   color: #91989b;
   pointer-events: none;
-}
-
-.combat-feedback-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-  margin: 0 24px 17px;
-  padding: 12px 15px;
-  border: 1px solid #33383b;
-  border-radius: 4px;
-  background: #181b1daa;
-}
-
-.combat-feedback-title {
-  color: #81878a;
-  font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 1.2px;
 }
 
 .combat-sound-toggle {
@@ -691,35 +585,6 @@
   font-family: var(--mono);
   font-size: 11px;
   font-variant-numeric: tabular-nums;
-}
-
-.combat-feedback-note {
-  flex-basis: 100%;
-  color: #999fa2;
-  font-size: 11px;
-}
-
-.combat-shortcuts {
-  display: inline-flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 5px;
-  margin: 0 0 0 auto;
-  color: #81878a;
-  font-size: 11px;
-}
-
-.combat-shortcuts kbd {
-  min-width: 20px;
-  padding: 1px 6px;
-  border: 1px solid #4b5053;
-  border-bottom-width: 2px;
-  border-radius: 3px;
-  background: #1f2326;
-  color: #c7cdd0;
-  font-family: var(--mono);
-  font-size: 10px;
-  text-align: center;
 }
 
 .combat-quality-hint {
@@ -928,27 +793,6 @@
   .combat-clock > strong {
     font-size: 25px;
   }
-
-  .combat-display-settings {
-    margin-left: 0;
-  }
-}
-
-@media (max-width: 1000px) {
-  .combat-workspace-grid.is-arena > .camera-panel,
-  .combat-workspace-grid.is-arena > .combat-motion-panel {
-    grid-column: 1 / -1;
-    grid-row: auto;
-  }
-
-  .combat-workspace-grid.is-arena .motion-engine-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-
-  .combat-workspace-grid.is-arena .motion-recognition {
-    border-left: 1px solid #34383b;
-    border-top: 0;
-  }
 }
 
 @media (max-width: 650px) {
@@ -1061,34 +905,11 @@
     width: calc(100% - 40px);
   }
 
-  .combat-controls {
-    padding: 16px;
-    gap: 18px;
-  }
-
-  .combat-match-actions {
-    width: 100%;
-  }
-
-  .combat-match-actions > button {
-    flex: 1 1 auto;
-  }
-
-  .combat-display-settings {
-    width: 100%;
-    gap: 8px;
-  }
-
-  .combat-scene-fps {
-    margin-right: auto;
-  }
-
   .combat-readiness {
     padding-left: 16px;
     padding-right: 16px;
   }
 
-  .combat-feedback-settings,
   .combat-quality-hint {
     margin-left: 16px;
     margin-right: 16px;
@@ -1103,10 +924,6 @@
     width: auto;
   }
 
-  .combat-shortcuts {
-    margin-left: 0;
-  }
-
   .combat-results {
     padding-left: 16px;
     padding-right: 16px;
@@ -1119,19 +936,6 @@
 
   .combat-results tbody th {
     font-size: 11px;
-  }
-
-  .combat-workspace-grid.is-arena .camera-viewport {
-    min-height: 0;
-  }
-
-  .combat-workspace-grid.is-arena .motion-engine-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .combat-workspace-grid.is-arena .motion-recognition {
-    border-left: 0;
-    border-top: 1px solid #34383b;
   }
 }
 

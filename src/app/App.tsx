@@ -1,4 +1,4 @@
-import { ArrowUpRight, Bot, Camera, Check, ChevronRight, CircleHelp, Clock3, Focus, Layers3, Monitor, MoveUpRight, ScanLine, ShieldCheck, Swords, Trophy, Wrench } from 'lucide-react'
+import { ArrowUpRight, Bot, Camera, Check, ChevronRight, CircleHelp, Clock3, Focus, Layers3, Monitor, MoveUpRight, ScanLine, Settings, ShieldCheck, Swords, Trophy, Wrench } from 'lucide-react'
 import { useState } from 'react'
 import type { KeyboardEvent } from 'react'
 import type { LucideIcon } from 'lucide-react'
@@ -17,13 +17,15 @@ import { CombatMotionPanel } from '../features/motion-tracking/CombatMotionPanel
 import { HybridAnimationPanel } from '../features/robot/HybridAnimationPanel'
 import { CombatPanel } from '../features/combat/CombatPanel'
 import { matchRuntime } from '../features/combat/match-runtime'
+import { useInMatch } from '../features/combat/use-in-match'
+import { SettingsDialog, useSettingsDialog } from '../features/settings/SettingsDialog'
 
 type View = 'arena' | 'lab' | 'garage' | 'career'
 
 const views: readonly { id: View; label: string; tag: string; Icon: LucideIcon; section: string; title: string; description: string }[] = [
-  { id: 'arena', label: 'Arena', tag: 'COMBATE', Icon: Swords, section: 'COMBAT ARENA', title: 'Seu lugar no ringue', description: 'O combate começa com você. Treine, escolha um adversário ou encare o circuito.' },
+  { id: 'arena', label: 'Arena', tag: 'COMBATE', Icon: Swords, section: 'COMBAT ARENA', title: 'Seu lugar no ringue', description: 'Escolha o modo, o adversário e o cenário, ligue a webcam e entre no ringue.' },
   { id: 'lab', label: 'Laboratório', tag: 'MOVIMENTO', Icon: Bot, section: 'MOTION LAB', title: 'Laboratório de movimento', description: 'Explore o espelhamento, a calibração e as animações de cada golpe.' },
-  { id: 'garage', label: 'Garagem', tag: 'ROBÔ', Icon: Wrench, section: 'GARAGE', title: 'Monte sua identidade', description: 'Escolha nome, blindagem, luzes e o cenário da próxima luta.' },
+  { id: 'garage', label: 'Garagem', tag: 'ROBÔ', Icon: Wrench, section: 'GARAGE', title: 'Monte sua identidade', description: 'Escolha nome, blindagem, luzes, cabeça e ombreiras do seu robô.' },
   { id: 'career', label: 'Carreira', tag: 'REPLAYS', Icon: Trophy, section: 'CAREER', title: 'Sua história no ringue', description: 'Acompanhe estatísticas, ranking local, combos e replays.' },
 ]
 
@@ -38,6 +40,8 @@ function Laboratory() {
   const robotName = useRobotName()
   const current = views.find(({ id }) => id === view) ?? views[0]!
   const single = view === 'garage' || view === 'career'
+  const inMatch = useInMatch()
+  const showSettings = useSettingsDialog((state) => state.show)
   const selectView = (next: View) => {
     if (next === view) return
     if (view === 'arena') matchRuntime.suspend('view')
@@ -63,14 +67,15 @@ function Laboratory() {
       <aside className="icon-rail" aria-label="Navegação do projeto">
         <Brand compact />
         <nav className="rail-navigation" aria-label="Fases de desenvolvimento">
-          <a className="rail-item" href="#camera-title" title="Captura de movimento"><ScanLine size={21} /><span className="sr-only">Captura de movimento</span></a>
+          <button className="rail-item" type="button" onClick={() => selectView('lab')} title="Captura de movimento no laboratório"><ScanLine size={21} /><span className="sr-only">Captura de movimento no laboratório</span></button>
           <button className={`rail-item ${view === 'lab' ? 'is-current' : ''}`} type="button" onClick={() => selectView('lab')} aria-current={view === 'lab' ? 'page' : undefined} title="Abrir laboratório 3D"><Bot size={21} /><span className="sr-only">Abrir laboratório 3D</span></button>
-          <a className="rail-item" href="#motion-engine-title" title="Calibração e gestos"><Focus size={21} /><span className="sr-only">Calibração e gestos</span></a>
+          <button className="rail-item" type="button" onClick={() => selectView('lab')} title="Calibração e gestos no laboratório"><Focus size={21} /><span className="sr-only">Calibração e gestos no laboratório</span></button>
           <button className="rail-item" type="button" onClick={() => selectView('lab')} title="Animações no laboratório"><Layers3 size={21} /><span className="sr-only">Animações no laboratório</span></button>
           <button className={`rail-item ${view === 'arena' ? 'is-current' : ''}`} type="button" onClick={() => selectView('arena')} aria-current={view === 'arena' ? 'page' : undefined} title="Abrir arena de combate"><Swords size={20} /><span className="sr-only">Abrir arena de combate</span></button>
           <button className={`rail-item ${view === 'garage' ? 'is-current' : ''}`} type="button" onClick={() => selectView('garage')} aria-current={view === 'garage' ? 'page' : undefined} title="Abrir garagem"><Wrench size={20} /><span className="sr-only">Abrir garagem</span></button>
           <button className={`rail-item ${view === 'career' ? 'is-current' : ''}`} type="button" onClick={() => selectView('career')} aria-current={view === 'career' ? 'page' : undefined} title="Abrir carreira e replays"><Trophy size={20} /><span className="sr-only">Abrir carreira e replays</span></button>
         </nav>
+        <button className="rail-item" type="button" onClick={showSettings} title="Configurações"><Settings size={20} /><span className="sr-only">Configurações</span></button>
         <a className="rail-item rail-help" href="#guia" title="Guia de início"><CircleHelp size={20} /><span className="sr-only">Guia de início</span></a>
         <span className="rail-version">0.11</span>
       </aside>
@@ -78,8 +83,9 @@ function Laboratory() {
       <div className="workspace">
         <header className="global-header">
           <Brand />
-          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.11.1</span></div>
+          <div className="header-product"><span className="header-divider" /><span>{current.section}</span><span className="version-tag">v0.11.2</span></div>
           <div className="environment-status"><span className="environment-dot" /><span>SESSÃO LOCAL</span><span className="environment-separator" /><Monitor size={13} /><span>NO NAVEGADOR</span></div>
+          <button className="header-settings" type="button" onClick={showSettings} aria-label="Configurações" title="Configurações"><Settings size={18} aria-hidden="true" /></button>
         </header>
 
         <main className="main-content robot-workspace" id="laboratorio">
@@ -97,12 +103,12 @@ function Laboratory() {
             {view === 'garage' && <GaragePanel />}
             {view === 'career' && <CareerPanel onWatch={watchReplay} />}
             {/* Always mounted: leaving a view must not end the camera session. */}
-            <CameraPanel />
+            <CameraPanel variant={view === 'lab' ? 'full' : view === 'arena' && inMatch ? 'pip' : 'setup'} />
             {view === 'lab' && <RobotPanel />}
             {view === 'lab' && <HybridAnimationPanel />}
-            {!single && <CombatMotionPanel />}
+            {view === 'lab' && <CombatMotionPanel />}
             {view === 'lab' && <TrialPanel />}
-            {!single && <DiagnosticsPanel />}
+            {view === 'lab' && <DiagnosticsPanel />}
           </div>
 
           <section className="getting-started" id="guia" aria-labelledby="guide-title">
@@ -114,6 +120,7 @@ function Laboratory() {
           <footer className="workspace-footer"><p><ShieldCheck size={14} /> Seu movimento fica com você.<span>Processamento local, sem gravação ou envio de vídeo.</span></p><div className="phase-roadmap" aria-label="Progresso das fases"><span className="is-complete"><Check size={10} />09 <span>Impacto</span></span><ChevronRight size={11} /><span className="is-complete"><Check size={10} />10 <span>Conteúdo</span></span><ChevronRight size={11} /><span className="is-active"><span className="roadmap-dot" />11 <span>Identidade</span></span></div></footer>
         </main>
       </div>
+      <SettingsDialog />
     </div>
   )
 }
